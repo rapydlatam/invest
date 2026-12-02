@@ -231,11 +231,37 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:360px;back
   const tpct=x=>Math.abs(x.avg/x.p*100);
   const DEFAULTS={account:1000,cash:500,riskPct:1,maxPosPct:25,stopK:2,rr:2,tpPct:20,stopPct:10,orderFee:0.15,regPerM:5.10,depFee:false,depPct:0.9,depMin:2,wdFee:false,wdAmt:5,touched:false};
   let plan=Object.assign({},DEFAULTS,store.get("plan",{}));
-  let lots=store.get("lots",[]);
+  let lots=store.get("lots",[]), sells=store.get("sells",[]), moves=store.get("moves",[]);
+  function logMove(o){ moves.push(Object.assign({id:Date.now()+moves.length,ts:new Date().toISOString()},o)); store.set("moves",moves); }
   let tab=store.get("tab","movers"), openT=null;
   if(["movers","calc","pos","plan"].indexOf(tab)<0) tab="movers";
   let whatif={t:"",usd:10,entry:"",mode:"pct",val:10,solve:false,goal:5};
-  const savePlan=()=>store.set("plan",plan), saveLots=()=>store.set("lots",lots);
+  const savePlan=()=>{ store.set("plan",plan); bump(); }, saveLots=()=>{ store.set("lots",lots); bump(); }, saveSells=()=>{ store.set("sells",sells); bump(); };
+  // ===== Google Sheet sync (optional) =====
+  let sync=store.get("sync",{url:"",token:""}), rev=store.get("rev",0), syncNote=store.get("syncNote",""), syncEl=null, pushT=null;
+  const setNote=t=>{ syncNote=t; if(syncEl) syncEl.textContent=t; };
+  function bump(){ rev=Date.now(); store.set("rev",rev); if(sync.url&&sync.token){ clearTimeout(pushT); pushT=setTimeout(pushSheet,800); } }
+  const stamp=()=>new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+  async function pushSheet(){
+    if(!sync.url||!sync.token) return;
+    try{ setNote("Saving to your Sheet\u2026");
+      const r=await fetch(sync.url,{method:"POST",body:JSON.stringify({token:sync.token,rev:rev,plan:plan,lots:lots,sells:sells,moves:moves})}); const j=await r.json();
+      if(j.error) throw new Error(j.error==="auth"?"wrong token":j.error); setNote("Saved to your Sheet at "+stamp()+".");
+    }catch(e){ setNote("Not saved to the Sheet ("+((e&&e.message)||"no connection")+"). Your data is safe on this device."); }
+  }
+  async function pullSheet(force){
+    if(!sync.url||!sync.token) return;
+    try{ setNote("Checking your Sheet\u2026");
+      const r=await fetch(sync.url+(sync.url.indexOf("?")<0?"?":"&")+"token="+encodeURIComponent(sync.token)); const j=await r.json();
+      if(j.error) throw new Error(j.error==="auth"?"wrong token":j.error);
+      const remoteEmpty=!(j.lots||[]).length&&!(j.sells||[]).length;
+      if(force||((j.rev||0)>rev&&!(remoteEmpty&&(lots.length||sells.length)))){
+        lots=j.lots||[]; sells=j.sells||[]; if(Array.isArray(j.moves)){ moves=j.moves; store.set("moves",moves); } if(j.plan&&Object.keys(j.plan).length) plan=Object.assign({},DEFAULTS,j.plan);
+        rev=j.rev||Date.now(); store.set("lots",lots); store.set("sells",sells); store.set("plan",plan); store.set("rev",rev); setNote("Loaded from your Sheet at "+stamp()+"."); render();
+      } else if(rev>(j.rev||0)||(remoteEmpty&&(lots.length||sells.length))){ if(!rev) rev=Date.now(); store.set("rev",rev); await pushSheet(); }
+      else setNote("In sync with your Sheet ("+stamp()+").");
+    }catch(e){ setNote("Could not reach the Sheet ("+((e&&e.message)||"no connection")+"). Using this device's data."); }
+  }
 
 
   // ===== Appearance and live status =====
@@ -430,7 +456,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:360px;back
     });
     return {list,posTotal,total};
   }
-  window.SwellCalc={sizeTrade,positionsView,econ,setLots:v=>{lots=v;},getPlan:()=>plan,setData:v=>{data=v;}};
+  window.SwellCalc={sizeTrade,positionsView,econ,setLots:v=>{lots=v;},setSells:v=>{sells=v;},getSells:()=>sells,getLots:()=>lots,getPlan:()=>plan,setData:v=>{data=v;}};
 
   // ===== Expanded row: size a trade =====
   function kv(box,k,v){ const r=el("div","kv"); r.appendChild(el("span",null,k)); r.appendChild(el("b",null,v)); box.appendChild(r); }
@@ -461,7 +487,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:360px;back
     kv(pn,"Cash left after buying",usd(r.cashLeft));
     pn.appendChild(el("p","hint2","Stop = price minus "+plan.stopK+"\u00d7 its typical daily move ("+usd(r.move)+"). Change the rules in Plan."));
     const row=el("div","btns"); const add=el("button","btn","I bought it: add to Positions");
-    add.onclick=()=>{ lots.push({id:Date.now(),t:x.t,usd:+r.A.toFixed(2),price:x.p,date:new Date().toISOString().slice(0,10)}); saveLots(); tab="pos"; store.set("tab",tab); render(); };
+    add.onclick=()=>{ lots.push({id:Date.now(),t:x.t,usd:+r.A.toFixed(2),price:x.p,date:new Date().toISOString().slice(0,10)}); logMove({date:new Date().toISOString().slice(0,10),type:"buy",t:x.t,usd:+r.A.toFixed(2),price:x.p,shares:r.A/x.p}); saveLots(); tab="pos"; store.set("tab",tab); render(); };
     const w2=el("button","btn ghost","What if I put in\u2026"); w2.onclick=()=>goWhatIf(x);
     row.appendChild(add); row.appendChild(w2); pn.appendChild(row);
     return pn;
@@ -505,11 +531,14 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:360px;back
     // add form
     const f=el("div","card"); f.appendChild(el("h2",null,"Add a buy"));
     const dl=document.createElement("datalist"); dl.id="tks"; ((data&&data.quotes)||[]).forEach(q=>{ const o=document.createElement("option"); o.value=q.t; dl.appendChild(o); }); f.appendChild(dl);
+    let side="buy"; const sg=el("div","btns"); const bB=el("button","btn2","Buy"), bS=el("button","btn2","Sell"); sg.appendChild(bB); sg.appendChild(bS); f.appendChild(sg);
     function field(label,input){ const r=el("div","frow"); const l=el("label",null,label); r.appendChild(l); r.appendChild(input); f.appendChild(r); return input; }
     const iT=document.createElement("input"); iT.type="text"; iT.setAttribute("list","tks"); iT.placeholder="NVDA"; iT.autocapitalize="characters"; field("Ticker",iT);
     const iU=document.createElement("input"); iU.type="number"; iU.step="any"; iU.inputMode="decimal"; iU.placeholder="100"; field("USD invested",iU);
     const iP=document.createElement("input"); iP.type="number"; iP.step="any"; iP.inputMode="decimal"; iP.placeholder="price paid"; field("Price paid per share",iP);
     const iD=document.createElement("input"); iD.type="date"; iD.value=new Date().toISOString().slice(0,10); field("Date",iD);
+    function setSide(v){ side=v; bB.style.outline=v==="buy"?"2px solid #22c55e":"none"; bS.style.outline=v==="sell"?"2px solid #f97316":"none"; f.querySelector("h2").textContent=v==="buy"?"Add a buy":"Record a sale"; iU.parentNode.firstChild.textContent=v==="buy"?"USD invested":"USD received"; iP.parentNode.firstChild.textContent=v==="buy"?"Price paid per share":"Price sold per share"; add.textContent=v==="buy"?"Add":"Record sale"; }
+    bB.onclick=()=>setSide("buy"); bS.onclick=()=>setSide("sell");
     iT.addEventListener("change",()=>{ const q=qm[iT.value.trim().toUpperCase()]; if(q&&!iP.value) iP.value=q.p; });
     const msg=el("p","hint2"); const row=el("div","btns"); const add=el("button","btn","Add"); row.appendChild(add); f.appendChild(row); f.appendChild(msg);
     // --- read a purchase from a screenshot (Gemini vision) ---
@@ -526,13 +555,14 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:360px;back
       msg.textContent="Reading screenshot…";
       try{
         const b64=await shrink(fl), model=store.get("model","gemini-2.5-flash");
-        const prompt="This is a screenshot of a stock or crypto purchase from a brokerage app (e.g. Hapi). Extract ONE purchase. Return JSON with: ticker (symbol only, uppercase, e.g. NVDA or SOL), usd (total USD amount invested or spent, number), price (USD price per share/unit, number), shares (quantity bought, number), date (YYYY-MM-DD). Use null for anything not clearly visible. Never guess.";
+        const prompt="This is a screenshot of a stock or crypto purchase or sale from a brokerage app (e.g. Hapi). Extract ONE transaction. Return JSON with: side ('buy' or 'sell'), ticker (symbol only, uppercase, e.g. NVDA or SOL), usd (total USD amount spent on a buy, or received from a sell, number), price (USD price per share/unit, number), shares (quantity bought or sold, number), date (YYYY-MM-DD). Use null for anything not clearly visible. Never guess.";
         const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:"image/jpeg",data:b64}}]}],generationConfig:{responseMimeType:"application/json",temperature:0}})});
         if(!r.ok){ const e=await r.text(); throw new Error(r.status===400||r.status===403?"Gemini rejected the key or request ("+r.status+").":"Gemini error "+r.status+". "+e.slice(0,120)); }
         const j=await r.json(); const txt=(((j.candidates||[])[0]||{}).content||{}).parts; const raw=(txt||[]).map(x=>x.text||"").join("");
         let o; try{ o=JSON.parse(raw.replace(/^```json|```$/g,"").trim()); }catch(e){ throw new Error("Could not read the answer. Try a clearer screenshot."); }
         if(Array.isArray(o)) o=o[0]||{};
         const num=v=>{ const n=typeof v==="number"?v:parseFloat(String(v==null?"":v).replace(/[^0-9.\-]/g,"")); return n>0?n:null; };
+        if(/^sell/i.test(String(o.side||""))) setSide("sell"); else if(/^buy/i.test(String(o.side||""))) setSide("buy");
         let t=String(o.ticker||"").trim().toUpperCase(), u=num(o.usd), pr=num(o.price), sh=num(o.shares);
         if(t&&!qm[t]&&qm[t+"-USD"]) t+="-USD";
         if(!pr&&u&&sh) pr=u/sh; if(!u&&pr&&sh) u=pr*sh;
@@ -544,10 +574,22 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:360px;back
     }
     scan.onclick=()=>{ file.value=""; file.click(); };
     file.onchange=()=>{ if(file.files&&file.files[0]) readShot(file.files[0]); };
+    setSide("buy");
     add.onclick=()=>{
       const t=iT.value.trim().toUpperCase(), u=parseFloat(iU.value), pr=parseFloat(iP.value);
-      if(!t||!(u>0)||!(pr>0)){ msg.textContent="Enter a ticker, the USD you invested and the price you paid."; return; }
-      lots.push({id:Date.now(),t,usd:u,price:pr,date:iD.value||new Date().toISOString().slice(0,10)}); saveLots(); render();
+      if(!t||!(u>0)||!(pr>0)){ msg.textContent=side==="buy"?"Enter a ticker, the USD you invested and the price you paid.":"Enter a ticker, the USD you received and the price you sold at."; return; }
+      const dte=iD.value||new Date().toISOString().slice(0,10);
+      if(side==="sell"){
+        const mine=lots.filter(l=>l.t===t), held=mine.reduce((a,l)=>a+l.usd/l.price,0);
+        if(!held){ msg.textContent="You have no "+t+" in Positions."; return; }
+        let sh=u/pr; if(sh>held*1.0005){ msg.textContent="You hold "+held.toFixed(4)+" shares of "+t+" but this sale is "+sh.toFixed(4)+"."; return; }
+        sh=Math.min(sh,held); const frac=sh/held, cost=mine.reduce((a,l)=>a+l.usd,0)*frac, fee=plan.orderFee+u*plan.regPerM/1e6;
+        sells.unshift({id:Date.now(),t,usd:u,price:pr,shares:sh,date:dte,cost:cost,fee:fee,realized:u-fee-cost,prev:mine});
+        lots=frac>=0.9999?lots.filter(l=>l.t!==t):lots.map(l=>l.t===t?Object.assign({},l,{usd:+(l.usd*(1-frac)).toFixed(6)}):l);
+        logMove({date:dte,type:"sell",t:t,usd:u,price:pr,shares:sh}); saveLots(); saveSells(); render(); return;
+      }
+      if(lots.some(l=>l.t===t&&Math.abs(l.usd-u)<0.015&&l.date===dte)&&!confirm("You already have a "+t+" buy of "+usd(u)+" on "+dte+". Add it again?")) return;
+      lots.push({id:Date.now(),t,usd:u,price:pr,date:dte}); logMove({date:dte,type:"buy",t:t,usd:u,price:pr,shares:u/pr}); saveLots(); render();
     };
     box.appendChild(f);
     // positions
@@ -574,12 +616,23 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:360px;back
       }
       o.lots.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).forEach(l=>{
         const r=el("div","lot"); r.appendChild(el("span",null,(l.date||"")+" \u00b7 "+usd(l.usd)+" @ "+usd(l.price)));
-        const x=el("button",null,"Remove"); x.onclick=()=>{ if(confirm("Remove this buy?")){ lots=lots.filter(z=>z.id!==l.id); saveLots(); render(); } };
+        const x=el("button",null,"Remove"); x.onclick=()=>{ if(confirm("Remove this buy?")){ lots=lots.filter(z=>z.id!==l.id); logMove({date:new Date().toISOString().slice(0,10),type:"remove buy",t:l.t,usd:l.usd,price:l.price,shares:l.usd/l.price,note:"bought "+l.date}); saveLots(); render(); } };
         r.appendChild(x); d.appendChild(r);
       });
       g.appendChild(d);
     });
     box.appendChild(g);
+    if(sells.length){
+      const h=el("div","card"); const tot=sells.reduce((a,x)=>a+x.realized,0); h.appendChild(el("h2",null,"Sales history"));
+      kv(h,"Realized so far, after fees",usd(tot,true));
+      sells.forEach((x,i)=>{
+        const r=el("div","lot"); r.appendChild(el("span",null,x.date+" \u00b7 sold "+x.t+" "+usd(x.usd)+" @ "+usd(x.price)+" \u00b7 "+usd(x.realized,true)));
+        if(x.prev&&sells.findIndex(z=>z.t===x.t)===i){ const u=el("button",null,"Undo"); u.onclick=()=>{ if(confirm("Undo this sale and restore the "+x.t+" position?")){ lots=lots.filter(l=>l.t!==x.t).concat(x.prev); sells.splice(i,1); logMove({date:new Date().toISOString().slice(0,10),type:"undo sale",t:x.t,usd:x.usd,price:x.price,shares:x.shares}); saveLots(); saveSells(); render(); } }; r.appendChild(u); }
+        h.appendChild(r);
+      });
+      h.appendChild(el("p","hint2","Realized = what you received minus Hapi fees minus what those shares cost you (average cost). Taxes not included."));
+      box.appendChild(h);
+    }
     if(pv.list.length) box.appendChild(el("p","note","Amounts to sell appear when a position crosses a rule you set in Plan (over your cap, up enough to take your money out, or below your stop). They are rule triggers, not predictions."));
   }
 
@@ -637,14 +690,25 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:360px;back
     const apSeg=el("div","seg"); apSeg.style.margin="6px 0 10px"; ap.appendChild(apSeg);
     ap.appendChild(el("p","hint2","Dark is Delta's look. Auto follows your iPhone.")); box.appendChild(ap);
     seg(apSeg,[["dark","Dark"],["light","Light"],["auto","Auto"]],()=>appearance,v=>{ appearance=v; store.set("appearance",v); applyScheme(); });
+    const sc=el("div","card"); sc.appendChild(el("h2",null,"Google Sheet"));
+    sc.appendChild(el("p","hint2","Saves your buys, sales and plan in your Invest sheet so they survive a cleared browser and show on every device. You can also read them in the Sheet. After editing rows there, tap Load from Sheet."));
+    const iUrl=document.createElement("input"); iUrl.type="url"; iUrl.placeholder="Web app URL"; iUrl.value=sync.url||""; iUrl.style.cssText="width:100%;margin-top:8px";
+    const iTok=document.createElement("input"); iTok.type="password"; iTok.placeholder="Token"; iTok.value=sync.token||""; iTok.autocomplete="off"; iTok.style.cssText="width:100%;margin-top:8px";
+    sc.appendChild(iUrl); sc.appendChild(iTok);
+    const sr=el("div","btns"), sCon=el("button","btn",sync.url?"Save and sync":"Connect"), sLoad=el("button","btn2","Load from Sheet");
+    sr.appendChild(sCon); sr.appendChild(sLoad); sc.appendChild(sr);
+    syncEl=el("p","hint2",syncNote||"Not connected."); sc.appendChild(syncEl);
+    sCon.onclick=async()=>{ sync={url:iUrl.value.trim(),token:iTok.value.trim()}; store.set("sync",sync); if(!sync.url||!sync.token){ setNote("Enter both the URL and the token."); return; } await pullSheet(false); };
+    sLoad.onclick=()=>{ if(!sync.url||!sync.token){ setNote("Connect first."); return; } if(confirm("Replace what is on this device with what is in the Sheet?")) pullSheet(true); };
+    box.appendChild(sc);
     const c=el("div","card"); c.appendChild(el("h2",null,"Backup"));
     c.appendChild(el("p","hint2","Your rules and buys live only in this browser. Copy a backup now and then, especially before clearing Safari data."));
     const ta=document.createElement("textarea"); ta.className="hidden"; ta.placeholder="Paste a backup here";
     const row=el("div","btns"), cp=el("button","btn ghost","Copy backup"), rs=el("button","btn ghost","Restore");
-    cp.onclick=()=>{ const txt=JSON.stringify({plan,lots,stars:[...stars]}); (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{ cp.textContent="Copied"; setTimeout(()=>cp.textContent="Copy backup",1500); }).catch(()=>{ ta.classList.remove("hidden"); ta.value=txt; }); };
+    cp.onclick=()=>{ const txt=JSON.stringify({plan,lots,sells,moves,stars:[...stars]}); (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{ cp.textContent="Copied"; setTimeout(()=>cp.textContent="Copy backup",1500); }).catch(()=>{ ta.classList.remove("hidden"); ta.value=txt; }); };
     rs.onclick=()=>{
       if(ta.classList.contains("hidden")){ ta.classList.remove("hidden"); ta.value=""; rs.textContent="Apply backup"; return; }
-      try{ const j=JSON.parse(ta.value); if(j.plan) plan=Object.assign({},DEFAULTS,j.plan); if(Array.isArray(j.lots)) lots=j.lots; if(Array.isArray(j.stars)) stars=new Set(j.stars); savePlan(); saveLots(); store.set("stars",[...stars]); render(); }
+      try{ const j=JSON.parse(ta.value); if(j.plan) plan=Object.assign({},DEFAULTS,j.plan); if(Array.isArray(j.lots)) lots=j.lots; if(Array.isArray(j.sells)) sells=j.sells; if(Array.isArray(j.moves)){ moves=j.moves; store.set("moves",moves); } if(Array.isArray(j.stars)) stars=new Set(j.stars); savePlan(); saveLots(); saveSells(); store.set("stars",[...stars]); render(); }
       catch(e){ rs.textContent="That is not a valid backup"; setTimeout(()=>rs.textContent="Apply backup",2000); }
     };
     row.appendChild(cp); row.appendChild(rs); c.appendChild(row); c.appendChild(ta); box.appendChild(c);
@@ -820,7 +884,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:360px;back
     $("touchIcon").href=c.toDataURL("image/png");
   }catch(e){}
 
-  render(); loadNames().then(()=>load());
+  render(); loadNames().then(()=>load()); setTimeout(()=>pullSheet(false),400);
 })();
 </script>
 </body>
