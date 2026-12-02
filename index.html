@@ -80,6 +80,7 @@ h1{font-size:32px;letter-spacing:-.02em;margin:0}
 .kv span:first-child{color:var(--muted)}
 .kv b{font-variant-numeric:tabular-nums;text-align:right}
 .big-amt{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:2px 0 6px}
+.btn2{background:var(--card2,rgba(120,120,128,.18));color:inherit;border-radius:13px;padding:12px 16px;font-weight:600;font-size:16px;margin-right:8px}
 .btn{background:linear-gradient(135deg,#22c55e,#2dd4bf 55%,#38bdf8);color:#05261f;border-radius:13px;padding:12px 18px;font-weight:700;font-size:16px}
 .btn.ghost{background:var(--surface2);color:var(--text);font-weight:600}
 .panel .btn.ghost{background:var(--surface)}
@@ -511,6 +512,38 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:360px;back
     const iD=document.createElement("input"); iD.type="date"; iD.value=new Date().toISOString().slice(0,10); field("Date",iD);
     iT.addEventListener("change",()=>{ const q=qm[iT.value.trim().toUpperCase()]; if(q&&!iP.value) iP.value=q.p; });
     const msg=el("p","hint2"); const row=el("div","btns"); const add=el("button","btn","Add"); row.appendChild(add); f.appendChild(row); f.appendChild(msg);
+    // --- read a purchase from a screenshot (Gemini vision) ---
+    const scan=el("button","btn2","Read from screenshot"); const file=document.createElement("input"); file.type="file"; file.accept="image/*"; file.style.display="none";
+    row.insertBefore(scan,add); f.appendChild(file);
+    const keyBox=el("div"); keyBox.style.display="none";
+    const iK=document.createElement("input"); iK.type="password"; iK.placeholder="Gemini API key"; iK.autocomplete="off"; iK.style.cssText="width:100%;margin-top:8px";
+    keyBox.appendChild(iK); keyBox.appendChild(el("p","hint2","The key stays in this device only. The screenshot is sent to Google's Gemini to read it; nothing is stored there by Delta. Cover anything you don't want to share.")); f.appendChild(keyBox);
+    function shrink(fl){ return new Promise((ok,no)=>{ const im=new Image(), u=URL.createObjectURL(fl); im.onload=()=>{ const k=Math.min(1,1600/Math.max(im.width,im.height)), c=document.createElement("canvas"); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext("2d").drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u); ok(c.toDataURL("image/jpeg",.85).split(",")[1]); }; im.onerror=()=>no(new Error("Could not open that image.")); im.src=u; }); }
+    async function readShot(fl){
+      const key=(iK.value.trim()||store.get("key","")||"").trim();
+      if(!key){ keyBox.style.display="block"; msg.textContent="Paste your Gemini API key once, then choose the screenshot again."; return; }
+      store.set("key",key);
+      msg.textContent="Reading screenshot…";
+      try{
+        const b64=await shrink(fl), model=store.get("model","gemini-2.5-flash");
+        const prompt="This is a screenshot of a stock or crypto purchase from a brokerage app (e.g. Hapi). Extract ONE purchase. Return JSON with: ticker (symbol only, uppercase, e.g. NVDA or SOL), usd (total USD amount invested or spent, number), price (USD price per share/unit, number), shares (quantity bought, number), date (YYYY-MM-DD). Use null for anything not clearly visible. Never guess.";
+        const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:"image/jpeg",data:b64}}]}],generationConfig:{responseMimeType:"application/json",temperature:0}})});
+        if(!r.ok){ const e=await r.text(); throw new Error(r.status===400||r.status===403?"Gemini rejected the key or request ("+r.status+").":"Gemini error "+r.status+". "+e.slice(0,120)); }
+        const j=await r.json(); const txt=(((j.candidates||[])[0]||{}).content||{}).parts; const raw=(txt||[]).map(x=>x.text||"").join("");
+        let o; try{ o=JSON.parse(raw.replace(/^```json|```$/g,"").trim()); }catch(e){ throw new Error("Could not read the answer. Try a clearer screenshot."); }
+        if(Array.isArray(o)) o=o[0]||{};
+        const num=v=>{ const n=typeof v==="number"?v:parseFloat(String(v==null?"":v).replace(/[^0-9.\-]/g,"")); return n>0?n:null; };
+        let t=String(o.ticker||"").trim().toUpperCase(), u=num(o.usd), pr=num(o.price), sh=num(o.shares);
+        if(t&&!qm[t]&&qm[t+"-USD"]) t+="-USD";
+        if(!pr&&u&&sh) pr=u/sh; if(!u&&pr&&sh) u=pr*sh;
+        const got=[]; if(t){ iT.value=t; got.push("ticker"); } if(u){ iU.value=Math.round(u*100)/100; got.push("USD"); } if(pr){ iP.value=Math.round(pr*10000)/10000; got.push("price"); }
+        if(/^\d{4}-\d{2}-\d{2}$/.test(o.date||"")){ iD.value=o.date; got.push("date"); }
+        const miss=[]; if(!t) miss.push("ticker"); if(!u) miss.push("USD"); if(!pr) miss.push("price");
+        msg.textContent=got.length?("Filled: "+got.join(", ")+"."+(miss.length?" Missing: "+miss.join(", ")+".":"")+" Check the numbers, then tap Add."):"I could not find a purchase in that image.";
+      }catch(e){ msg.textContent=(e&&e.message)||"Something went wrong."; }
+    }
+    scan.onclick=()=>{ file.value=""; file.click(); };
+    file.onchange=()=>{ if(file.files&&file.files[0]) readShot(file.files[0]); };
     add.onclick=()=>{
       const t=iT.value.trim().toUpperCase(), u=parseFloat(iU.value), pr=parseFloat(iP.value);
       if(!t||!(u>0)||!(pr>0)){ msg.textContent="Enter a ticker, the USD you invested and the price you paid."; return; }
