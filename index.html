@@ -218,6 +218,293 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:360px;back
     get(k,d){ try{ const v=JSON.parse(localStorage.getItem(k)); return v===null||v===undefined?d:v; }catch(e){ return d; } },
     set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
   };
+  const LANG=store.get("lang",((navigator.language||"").toLowerCase().indexOf("es")===0)?"es":"en");
+  const ES={
+"Saving to your Sheet…":"Guardando en tu Sheet…",
+"wrong token":"token incorrecto",
+"Saved to your Sheet at ":"Guardado en tu Sheet a las ",
+"Not saved to the Sheet (":"No se guardó en el Sheet (",
+"). Your data is safe on this device.":"). Tus datos están seguros en este dispositivo.",
+"Checking your Sheet…":"Revisando tu Sheet…",
+"Loaded from your Sheet at ":"Cargado desde tu Sheet a las ",
+"In sync with your Sheet (":"Sincronizado con tu Sheet (",
+"Could not reach the Sheet (":"No se pudo conectar con el Sheet (",
+"). Using this device's data.":"). Se usan los datos de este dispositivo.",
+"no connection":"sin conexión",
+"No data yet":"Aún no hay datos",
+"US market open":"Mercado de EE. UU. abierto",
+"US market closed":"Mercado de EE. UU. cerrado",
+" · updated ":" · actualizado ",
+" · session ":" · sesión ",
+"Moved today":"Se movieron hoy",
+"Usually volatile":"Suelen ser volátiles",
+"Sorted by %":"Ordenado por %",
+"Sort by %":"Ordenar por %",
+"No prices yet. In your GitHub repo open Actions, choose “Update quotes” and press Run workflow. Then refresh this page.":"Aún no hay precios. En tu repositorio de GitHub abre Actions, elige “Update quotes” y pulsa Run workflow. Luego recarga esta página.",
+" of ":" de ",
+" stocks moved at least ":" acciones se movieron al menos ",
+" up, ":" subieron, ",
+" down)":" bajaron)",
+" stocks usually move at least ":" acciones suelen moverse al menos ",
+" a day":" al día",
+"None of your starred stocks match. Turn off ★ Mine or lower the minimum.":"Ninguna de tus acciones con estrella coincide. Desactiva ★ Mías o baja el mínimo.",
+"Nothing matches right now. Try a lower minimum.":"Nada coincide por ahora. Prueba con un mínimo más bajo.",
+"Unstar ":"Quitar estrella a ",
+"Star ":"Marcar con estrella ",
+"today ":"hoy ",
+"The data is more than 3 days old. Check that the GitHub workflow is still running.":"Los datos tienen más de 3 días. Revisa que el workflow de GitHub siga funcionando.",
+"Could not load data":"No se pudieron cargar los datos",
+"Latest saved prices loaded. New ones arrive about every 30 min while the US market is open.":"Se cargaron los últimos precios guardados. Llegan nuevos cada 30 min aprox. mientras el mercado de EE. UU. está abierto.",
+"No cash or position cap available. Update Plan.":"No hay efectivo ni tope por posición disponible. Actualiza Plan.",
+"your available cash":"tu efectivo disponible",
+"your max position size":"tu tamaño máximo por posición",
+"your risk per trade":"tu riesgo por operación",
+"With this stop and your risk budget the position would be under $1. Raise the risk % or widen the budget in Plan.":"Con este stop y tu presupuesto de riesgo la posición sería menor a $1. Sube el % de riesgo o amplía el presupuesto en Plan.",
+"Over your ":"Supera tu tope del ",
+"% cap":"%",
+"%: sell enough to take your original money out":"%: vende lo suficiente para sacar tu dinero original",
+"Below your ":"Por debajo de tu stop del ",
+"% stop from your average price":"% desde tu precio promedio",
+": no description saved. Add it to names.json.":": sin descripción guardada. Agrégala a names.json.",
+"See news on Yahoo Finance":"Ver noticias en Yahoo Finance",
+"These numbers use placeholder values. Set your real account size, cash and risk rules in Plan first.":"Estos números usan valores de ejemplo. Primero define en Plan el tamaño real de tu cuenta, tu efectivo y tus reglas de riesgo.",
+"Open Plan":"Abrir Plan",
+"What if I put in…":"¿Y si invierto…?",
+"If you buy ":"Si compras ",
+" with your rules":" con tus reglas",
+"Put in ":"Pon ",
+"About ":"Unas ",
+" shares at ":" acciones a ",
+". Limited by ":". Limitado por ",
+"Stop price":"Precio de stop",
+"If stopped out":"Si salta el stop",
+"% of account)":"% de la cuenta)",
+"Target (":"Objetivo (",
+" net":" neto",
+"Break-even price":"Precio de equilibrio",
+"Estimated fees, in and out":"Comisiones estimadas, entrada y salida",
+"Cash left after buying":"Efectivo restante tras comprar",
+"Stop = price minus ":"Stop = precio menos ",
+"× its typical daily move (":"× su movimiento diario típico (",
+"). Change the rules in Plan.":"). Cambia las reglas en Plan.",
+"I bought it: add to Positions":"Ya la compré: agregar a Posiciones",
+"Show help":"Mostrar ayuda",
+"Got it, hide this":"Entendido, ocultar",
+"What Positions is for":"Para qué sirve Posiciones",
+"It is a notebook of what you already bought. Add each buy with the USD you put in and the price you paid. Different prices and dates are fine: Delta groups them by stock.":"Es una libreta de lo que ya compraste. Agrega cada compra con los USD que pusiste y el precio que pagaste. Distintos precios y fechas están bien: Delta los agrupa por acción.",
+"It shows whether you are up or down now, also after selling costs, and what share of your portfolio each stock takes.":"Muestra si vas ganando o perdiendo ahora, también después de los costos de venta, y qué parte de tu portafolio ocupa cada acción.",
+"Your buys stay in this browser only.":"Tus compras se quedan solo en este navegador.",
+"Total (positions + cash)":"Total (posiciones + efectivo)",
+"Gross P/L":"G/P bruta",
+"Cash for new trades":"Efectivo para nuevas operaciones",
+"Add a buy":"Agregar una compra",
+"USD invested":"USD invertidos",
+"price paid":"precio pagado",
+"Price paid per share":"Precio pagado por acción",
+"Record a sale":"Registrar una venta",
+"USD received":"USD recibidos",
+"Price sold per share":"Precio de venta por acción",
+"Record sale":"Registrar venta",
+"Add":"Agregar",
+"Buy":"Compra",
+"Sell":"Venta",
+"Read from screenshot":"Leer desde captura",
+"Gemini API key":"API key de Gemini",
+"The key stays in this device only. The screenshot is sent to Google's Gemini to read it; nothing is stored there by Delta. Cover anything you don't want to share.":"La key se queda solo en este dispositivo. La captura se envía a Gemini de Google para leerla; Delta no guarda nada allá. Tapa lo que no quieras compartir.",
+"Could not open that image.":"No se pudo abrir esa imagen.",
+"Paste your Gemini API key once, then choose the screenshot again.":"Pega tu API key de Gemini una vez y luego elige la captura de nuevo.",
+"Reading screenshot…":"Leyendo la captura…",
+"Gemini rejected the key or request (":"Gemini rechazó la key o la solicitud (",
+"Gemini error ":"Error de Gemini ",
+"Could not read the answer. Try a clearer screenshot.":"No se pudo leer la respuesta. Prueba con una captura más clara.",
+"Filled: ":"Llenado: ",
+" Missing: ":" Falta: ",
+" Check the numbers, then tap Add.":" Revisa los números y luego toca Agregar.",
+"I could not find a purchase in that image.":"No encontré una compra en esa imagen.",
+"Something went wrong.":"Algo salió mal.",
+"Enter a ticker, the USD you invested and the price you paid.":"Escribe un ticker, los USD que invertiste y el precio que pagaste.",
+"Enter a ticker, the USD you received and the price you sold at.":"Escribe un ticker, los USD que recibiste y el precio al que vendiste.",
+"You have no ":"No tienes ",
+" in Positions.":" en Posiciones.",
+"You hold ":"Tienes ",
+" shares of ":" acciones de ",
+" but this sale is ":" pero esta venta es de ",
+"You already have a ":"Ya tienes una compra de ",
+" buy of ":" por ",
+" on ":" el ",
+". Add it again?":". ¿Agregarla otra vez?",
+"Your positions":"Tus posiciones",
+"Add your buys one by one, even if you entered at different prices and dates. Delta groups them by stock.":"Agrega tus compras una por una, aunque hayas entrado a distintos precios y fechas. Delta las agrupa por acción.",
+"No price for ":"Sin precio para ",
+". Add it to tickers.txt in your repository so Delta can track it.":". Agrégala a tickers.txt en tu repositorio para que Delta la siga.",
+"Shares / average price":"Acciones / precio promedio",
+" today)":" hoy)",
+"Now":"Ahora",
+"P/L if sold now, after fees":"G/P si vendes ahora, después de comisiones",
+"Share of portfolio":"Peso en el portafolio",
+"Room to add under your cap":"Margen para agregar bajo tu tope",
+"Sell about ":"Vende unos ",
+" shares), you receive about ":" acciones), recibes unos ",
+" after fees.":" después de comisiones.",
+"Remove":"Quitar",
+"Remove this buy?":"¿Quitar esta compra?",
+"Sales history":"Historial de ventas",
+"Realized so far, after fees":"Realizado hasta ahora, después de comisiones",
+" · sold ":" · vendiste ",
+"Undo":"Deshacer",
+"Undo this sale and restore the ":"¿Deshacer esta venta y restaurar la posición de ",
+" position?":"?",
+"Realized = what you received minus Hapi fees minus what those shares cost you (average cost). Taxes not included.":"Realizado = lo que recibiste menos las comisiones de Hapi menos lo que te costaron esas acciones (costo promedio). No incluye impuestos.",
+"Amounts to sell appear when a position crosses a rule you set in Plan (over your cap, up enough to take your money out, or below your stop). They are rule triggers, not predictions.":"Los montos a vender aparecen cuando una posición cruza una regla que definiste en Plan (sobre tu tope, suficiente ganancia para sacar tu dinero, o bajo tu stop). Son disparadores de reglas, no predicciones.",
+"Account size (USD)":"Tamaño de la cuenta (USD)",
+"Everything you consider for these trades, cash plus positions.":"Todo lo que consideras para estas operaciones, efectivo más posiciones.",
+"Cash available (USD)":"Efectivo disponible (USD)",
+"What you can still put into new buys.":"Lo que aún puedes poner en nuevas compras.",
+"Risk per trade (%)":"Riesgo por operación (%)",
+"Most you accept to lose on one buy if it hits your stop, as % of account.":"Lo máximo que aceptas perder en una compra si toca tu stop, como % de la cuenta.",
+"Max per position (%)":"Máximo por posición (%)",
+"No single stock above this share of your portfolio.":"Ninguna acción por encima de este porcentaje de tu portafolio.",
+"Stop distance (× daily move)":"Distancia del stop (× movimiento diario)",
+"Stop = price minus this many typical daily moves.":"Stop = precio menos esta cantidad de movimientos diarios típicos.",
+"Reward vs risk target (×)":"Meta de ganancia vs riesgo (×)",
+"Target price = entry + this many times the risk distance.":"Precio objetivo = entrada + esta cantidad de veces la distancia de riesgo.",
+"Take-profit trigger (% gain)":"Disparador de toma de ganancias (% de ganancia)",
+"Flags a position once it is up this much.":"Marca una posición cuando sube tanto.",
+"Stop on holdings (% loss)":"Stop sobre lo que tienes (% de pérdida)",
+"Flags a position this far below your average price.":"Marca una posición cuando cae tanto bajo tu precio promedio.",
+"Fee per order (USD)":"Comisión por orden (USD)",
+"Reviews of Hapi mention about $0.10 to $0.15 per order.":"Las reseñas de Hapi mencionan entre $0.10 y $0.15 por orden.",
+"Regulatory fee on sales (per $1M)":"Tarifa regulatoria en ventas (por $1M)",
+"Small fee charged when you sell.":"Pequeña tarifa que se cobra al vender.",
+"Deposit fee (%)":"Comisión de depósito (%)",
+"Only used if you turn on deposit fees below.":"Solo se usa si activas más abajo las comisiones de depósito.",
+"Deposit fee minimum (USD)":"Mínimo de comisión de depósito (USD)",
+"Withdrawal fee (USD)":"Comisión de retiro (USD)",
+"Only used if you turn it on. Reviews mention $4.99 to $10.":"Solo se usa si la activas. Las reseñas mencionan de $4.99 a $10.",
+"What Plan is for":"Para qué sirve Plan",
+"These are your own rules. Delta uses them in two places: the “Put in $X” suggestion when you tap a stock in Movers, and the sell flags in Positions.":"Son tus propias reglas. Delta las usa en dos lugares: la sugerencia “Pon $X” cuando tocas una acción en Movers, y las alertas de venta en Posiciones.",
+"With your numbers now: you accept losing up to ":"Con tus números ahora: aceptas perder hasta ",
+" on one buy, and no single stock above ":" en una compra, y ninguna acción por encima de ",
+". Delta sizes each buy so that hitting the stop loses about ":". Delta dimensiona cada compra para que, si toca el stop, pierdas unos ",
+"The Hapi costs section below also feeds the What if tab. If you only use What if, that is the only part you need.":"La sección de costos de Hapi más abajo también alimenta la pestaña ¿Y si…? Si solo usas ¿Y si…?, es la única parte que necesitas.",
+"Change a number and it is saved. Nothing leaves your browser.":"Cambia un número y se guarda. Nada sale de tu navegador.",
+"Your rules":"Tus reglas",
+"Delta calculates every amount from these numbers. The starting values are common conventions, not recommendations. Set what fits you.":"Delta calcula cada monto a partir de estos números. Los valores iniciales son convenciones comunes, no recomendaciones. Pon lo que te convenga.",
+"Hapi costs":"Costos de Hapi",
+"Defaults come from third-party reviews of Hapi, not from Hapi's own fee page, and can vary by country. Check the fees in your app and edit them here.":"Los valores por defecto vienen de reseñas de terceros sobre Hapi, no de la página de tarifas de Hapi, y pueden variar por país. Revisa las comisiones en tu app y edítalas aquí.",
+"Include the deposit fee when sizing a buy":"Incluir la comisión de depósito al dimensionar una compra",
+"Include the withdrawal fee when selling":"Incluir la comisión de retiro al vender",
+"Taxes are not included.":"No incluye impuestos.",
+"Appearance":"Apariencia",
+"Dark":"Oscuro",
+"Light":"Claro",
+"Auto":"Auto",
+"Dark is Delta's look. Auto follows your iPhone.":"Oscuro es el look de Delta. Auto sigue a tu iPhone.",
+"Google Sheet":"Google Sheet",
+"Saves your buys, sales and plan in your Invest sheet so they survive a cleared browser and show on every device. You can also read them in the Sheet. After editing rows there, tap Load from Sheet.":"Guarda tus compras, ventas y plan en tu hoja Invest para que sobrevivan si borras el navegador y aparezcan en todos tus dispositivos. También puedes leerlos en el Sheet. Después de editar filas allá, toca Cargar desde Sheet.",
+"Web app URL":"URL de la web app",
+"Token":"Token",
+"Save and sync":"Guardar y sincronizar",
+"Connect":"Conectar",
+"Load from Sheet":"Cargar desde Sheet",
+"Not connected.":"No conectado.",
+"Enter both the URL and the token.":"Escribe la URL y el token.",
+"Connect first.":"Conecta primero.",
+"Replace what is on this device with what is in the Sheet?":"¿Reemplazar lo de este dispositivo con lo que hay en el Sheet?",
+"Backup":"Copia de seguridad",
+"Your rules and buys live only in this browser. Copy a backup now and then, especially before clearing Safari data.":"Tus reglas y compras viven solo en este navegador. Copia una copia de seguridad de vez en cuando, sobre todo antes de borrar los datos de Safari.",
+"Paste a backup here":"Pega una copia de seguridad aquí",
+"Copy backup":"Copiar copia",
+"Copied":"Copiado",
+"Restore":"Restaurar",
+"Apply backup":"Aplicar copia",
+"That is not a valid backup":"Esa no es una copia válida",
+"What if":"¿Y si…?",
+"Type how much you put in and what the stock does. Delta shows what you would gain or lose after Hapi's costs.":"Escribe cuánto pones y qué hace la acción. Delta muestra cuánto ganarías o perderías después de los costos de Hapi.",
+"I put in $X":"Pongo $X",
+"I want to gain $X":"Quiero ganar $X",
+"Ticker (optional)":"Ticker (opcional)",
+"Ticker":"Ticker",
+"USD you want to gain":"USD que quieres ganar",
+"USD you put in":"USD que pones",
+"Price per share when you buy":"Precio por acción al comprar",
+"Up/down by %":"Sube/baja en %",
+"Up/down by $":"Sube/baja en $",
+"Target price":"Precio objetivo",
+"Up or down by (%)":"Sube o baja en (%)",
+"Use a minus for a drop, for example -10":"Usa un menos para una baja, por ejemplo -10",
+"Thinking in company value?":"¿Piensas en el valor de la empresa?",
+"If a company's value rises 10%, its share price rises about 10% (as long as no new shares are issued). Use the % options.":"Si el valor de una empresa sube 10 %, el precio de su acción sube cerca de 10 % (mientras no se emitan acciones nuevas). Usa las opciones en %.",
+"Up or down by ($ per share)":"Sube o baja en ($ por acción)",
+"Use a minus for a drop, for example -5":"Usa un menos para una baja, por ejemplo -5",
+"Target price ($)":"Precio objetivo ($)",
+"The price you think it reaches":"El precio al que crees que llega",
+"USD you want to gain (net)":"USD que quieres ganar (neto)",
+" trades at ":" cotiza a ",
+" now. ":" ahora. ",
+"Use current price":"Usar el precio actual",
+"Fill in the amount, the buy price and the move.":"Completa el monto, el precio de compra y el movimiento.",
+"To gain, the price has to go up. Change the move to a rise.":"Para ganar, el precio tiene que subir. Cambia el movimiento a una subida.",
+"With these costs that gain cannot be reached. Try a bigger move.":"Con estos costos esa ganancia no se alcanza. Prueba con un movimiento mayor.",
+"To gain ":"Para ganar ",
+" net if the price goes from ":" neto si el precio pasa de ",
+" to ":" a ",
+"Put in about ":"Pon unos ",
+"Shares you would buy":"Acciones que comprarías",
+"Gain before fees":"Ganancia antes de comisiones",
+"Fees, in and out":"Comisiones, entrada y salida",
+"Net gain":"Ganancia neta",
+"Out of pocket":"Dinero que pones",
+"If it drops by the same amount instead":"Si en cambio baja la misma cantidad",
+"Putting in more also means risking more. The drop line shows the loss if the price falls as much as it would have risen.":"Poner más también es arriesgar más. La línea de baja muestra la pérdida si el precio cae tanto como habría subido.",
+"You buy ":"Compras ",
+". It goes to ":". Pasa a ",
+"You gain ":"Ganas ",
+"You lose ":"Pierdes ",
+"Gain or loss before fees":"Ganancia o pérdida antes de comisiones",
+"Net result on ":"Resultado neto sobre ",
+" out of pocket":" que pones",
+"Money back in your account":"Dinero que vuelve a tu cuenta",
+"Fees take about ":"Las comisiones se llevan cerca de ",
+"% of the ":"% de los ",
+" you put in. With small amounts, costs weigh a lot.":" que pones. Con montos pequeños, los costos pesan mucho.",
+"Deposit and withdrawal fees are included because they are turned on in Plan.":"Se incluyen las comisiones de depósito y retiro porque están activadas en Plan.",
+"Same ":"Los mismos ",
+" at other prices":" con otros precios",
+" per share)":" por acción)",
+"Same move with other amounts":"El mismo movimiento con otros montos",
+" in":" invertidos",
+"Movers":"Movers",
+"Today":"Hoy",
+"Up":"Suben",
+"Down":"Bajan",
+"All":"Todas",
+"Positions":"Posiciones",
+"Plan":"Plan",
+"Date":"Fecha",
+"Language":"Idioma",
+"Loading…":"Cargando…",
+"★ Mine":"★ Mías",
+"Prices come from Yahoo Finance and can be delayed or wrong. Delta shows how much stocks are moving. Amounts it calculates come from the rules you set in Plan. They are not predictions or advice.":"Los precios vienen de Yahoo Finance y pueden tener retraso o errores. Delta muestra cuánto se mueven las acciones. Los montos que calcula salen de las reglas que defines en Plan. No son predicciones ni asesoría.",
+"Load the latest saved prices":"Cargar los últimos precios guardados",
+"Lower the minimum":"Bajar el mínimo",
+"Raise the minimum":"Subir el mínimo",
+"Measure moves in":"Medir movimientos en",
+"Minimum move":"Movimiento mínimo",
+"Direction":"Dirección",
+"Section":"Sección",
+"View":"Vista",
+"When a stock crosses one of your rules from Plan, it tells you how many dollars to sell and what you would receive after fees. The rules are: bigger than your max per stock, up enough to take your original money out, or below your stop.":"Cuando una acción cruza una de tus reglas de Plan, te dice cuántos dólares vender y cuánto recibirías después de comisiones. Las reglas son: más grande que tu máximo por acción, con ganancia suficiente para sacar tu dinero original, o por debajo de tu stop.",
+"Example: you put $100 into NVDA at $150 and it is now $190. You are up about $26.67 (+26.7%). If your take-profit trigger is 20%, Delta suggests selling $100 to take your original money out and keep the rest running.":"Ejemplo: pusiste $100 en NVDA a $150 y ahora está en $190. Vas ganando unos $26.67 (+26.7%). Si tu disparador de toma de ganancias es 20 %, Delta sugiere vender $100 para sacar tu dinero original y dejar el resto corriendo.",
+"Right now the numbers are placeholders. Example: with an account of $5,000, risk of 1% and a max of 25% per stock, Delta would never suggest more than $1,250 in one stock and would size the buy so that hitting the stop loses about $50.":"Por ahora los números son de ejemplo. Por ejemplo: con una cuenta de $5,000, riesgo de 1 % y un máximo de 25 % por acción, Delta nunca sugeriría más de $1,250 en una acción y dimensionaría la compra para que, si toca el stop, pierdas unos $50.",
+"P/L":"G/P",
+"Up ":"Subió ",
+"ticker":"ticker",
+"USD":"USD",
+"price":"precio",
+"date":"fecha"
+};
+  const T=s=>(LANG==="es"&&Object.prototype.hasOwnProperty.call(ES,s))?ES[s]:s;
   let view=store.get("view","today"), dir=store.get("dir","all"), minIdx=store.get("minIdx",STEPS.indexOf(5)), byPct=store.get("byPct",false), mineOnly=store.get("mine",false);
   let stars=new Set(store.get("stars",[])), data=null, loadedAt=0;
   if(minIdx<0||minIdx>=STEPS.length) minIdx=STEPS.indexOf(5);
@@ -244,35 +531,39 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:360px;back
   const stamp=()=>new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
   async function pushSheet(){
     if(!sync.url||!sync.token) return;
-    try{ setNote("Saving to your Sheet\u2026");
+    try{ setNote(T("Saving to your Sheet\u2026"));
       const r=await fetch(sync.url,{method:"POST",body:JSON.stringify({token:sync.token,rev:rev,plan:plan,lots:lots,sells:sells,moves:moves})}); const j=await r.json();
-      if(j.error) throw new Error(j.error==="auth"?"wrong token":j.error); setNote("Saved to your Sheet at "+stamp()+".");
-    }catch(e){ setNote("Not saved to the Sheet ("+((e&&e.message)||"no connection")+"). Your data is safe on this device."); }
+      if(j.error) throw new Error(j.error==="auth"?T("wrong token"):j.error); setNote(T("Saved to your Sheet at ")+stamp()+".");
+    }catch(e){ setNote(T("Not saved to the Sheet (")+((e&&e.message)||T("no connection"))+T("). Your data is safe on this device.")); }
   }
   async function pullSheet(force){
     if(!sync.url||!sync.token) return;
-    try{ setNote("Checking your Sheet\u2026");
+    try{ setNote(T("Checking your Sheet\u2026"));
       const r=await fetch(sync.url+(sync.url.indexOf("?")<0?"?":"&")+"token="+encodeURIComponent(sync.token)); const j=await r.json();
-      if(j.error) throw new Error(j.error==="auth"?"wrong token":j.error);
+      if(j.error) throw new Error(j.error==="auth"?T("wrong token"):j.error);
       const remoteEmpty=!(j.lots||[]).length&&!(j.sells||[]).length;
       if(force||((j.rev||0)>rev&&!(remoteEmpty&&(lots.length||sells.length)))){
         lots=j.lots||[]; sells=j.sells||[]; if(Array.isArray(j.moves)){ moves=j.moves; store.set("moves",moves); } if(j.plan&&Object.keys(j.plan).length) plan=Object.assign({},DEFAULTS,j.plan);
-        rev=j.rev||Date.now(); store.set("lots",lots); store.set("sells",sells); store.set("plan",plan); store.set("rev",rev); setNote("Loaded from your Sheet at "+stamp()+"."); render();
+        rev=j.rev||Date.now(); store.set("lots",lots); store.set("sells",sells); store.set("plan",plan); store.set("rev",rev); setNote(T("Loaded from your Sheet at ")+stamp()+"."); render();
       } else if(rev>(j.rev||0)||(remoteEmpty&&(lots.length||sells.length))){ if(!rev) rev=Date.now(); store.set("rev",rev); await pushSheet(); }
-      else setNote("In sync with your Sheet ("+stamp()+").");
-    }catch(e){ setNote("Could not reach the Sheet ("+((e&&e.message)||"no connection")+"). Using this device's data."); }
+      else setNote(T("In sync with your Sheet (")+stamp()+").");
+    }catch(e){ setNote(T("Could not reach the Sheet (")+((e&&e.message)||T("no connection"))+T("). Using this device's data.")); }
   }
 
 
   // ===== Appearance and live status =====
   let appearance=store.get("appearance","dark"), justLoaded=false, pinPanel=false, flashT=null, names={};
-  async function loadNames(){ try{ const r=await fetch("names.json"); if(r.ok){ const j=await r.json(); if(j&&typeof j==='object') names=j; } }catch(e){} }
+  async function loadNames(){ try{ const r=await fetch("names.json"); if(r.ok){ const j=await r.json(); if(j&&typeof j==='object') names=j; } }catch(e){}
+    if(LANG==="es"){ try{ const r2=await fetch("names_es.json"); if(r2.ok){ const e=await r2.json(); Object.keys(names).forEach(t=>{ if(e[t]) names[t]=[names[t][0],e[t][0],e[t][1]]; }); } }catch(e){} } }
   function applyScheme(){
     const sc=appearance==="auto"?((window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark"):appearance;
     document.documentElement.setAttribute("data-scheme",sc);
     const m=document.getElementById("themeColor"); if(m) m.setAttribute("content",sc==="dark"?"#070a0f":"#f3f7f8");
   }
   applyScheme();
+  if(LANG==="es"){ document.documentElement.lang="es";
+    document.querySelectorAll("[aria-label],[title]").forEach(e=>{ ["aria-label","title"].forEach(a=>{ const v=e.getAttribute(a); if(v&&Object.prototype.hasOwnProperty.call(ES,v)) e.setAttribute(a,ES[v]); }); });
+    $("status").textContent=T("Loading\u2026"); $("mine").textContent=T("\u2605 Mine"); const nt0=document.querySelector("p.note"); if(nt0) nt0.textContent=T(nt0.textContent.trim()); }
   try{ matchMedia("(prefers-color-scheme: light)").addEventListener("change",()=>{ if(appearance==="auto") applyScheme(); }); }catch(e){}
   function marketOpen(){
     try{
@@ -286,8 +577,8 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:360px;back
     const f=$("fresh"), open=marketOpen(), age=(data&&data.generated_at)?(Date.now()-new Date(data.generated_at).getTime())/60000:null;
     f.classList.toggle("live",open&&age!==null&&age<=75); f.classList.toggle("stale",open&&(age===null||age>75));
     if(msg){ $("status").textContent=msg; return; }
-    if(!data||!data.generated_at){ $("status").textContent="No data yet"; return; }
-    $("status").textContent=(open?"US market open":"US market closed")+" \u00b7 updated "+ago(data.generated_at)+((!open&&data.asof)?" \u00b7 session "+data.asof:"");
+    if(!data||!data.generated_at){ $("status").textContent=T("No data yet"); return; }
+    $("status").textContent=(open?T("US market open"):T("US market closed"))+T(" \u00b7 updated ")+ago(data.generated_at)+((!open&&data.asof)?T(" \u00b7 session ")+data.asof:"");
   }
   function flash(msg){ showStatus(msg); clearTimeout(flashT); flashT=setTimeout(()=>showStatus(),4000); }
 
@@ -337,38 +628,39 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:360px;back
   function ago(iso){
     if(!iso) return "";
     const m=Math.round((Date.now()-new Date(iso).getTime())/60000);
+    if(LANG==="es"){ if(m<2) return "justo ahora"; if(m<60) return "hace "+m+" min"; const hh=Math.round(m/60); if(hh<48) return "hace "+hh+(hh===1?" hora":" horas"); return "hace "+Math.round(hh/24)+" días"; }
     if(m<2) return "just now"; if(m<60) return m+" min ago";
     const h=Math.round(m/60); if(h<48) return h+(h===1?" hour":" hours")+" ago";
     return Math.round(h/24)+" days ago";
   }
 
   function renderMovers(){
-    seg($("viewSeg"),[["today","Moved today"],["vol","Usually volatile"]],()=>view,v=>{ view=v; store.set("view",v); });
-    seg($("dirSeg"),[["all","All"],["up","Up"],["down","Down"]],()=>dir,v=>{ dir=v; store.set("dir",v); });
+    seg($("viewSeg"),[["today",T("Moved today")],["vol",T("Usually volatile")]],()=>view,v=>{ view=v; store.set("view",v); });
+    seg($("dirSeg"),[["all",T("All")],["up",T("Up")],["down",T("Down")]],()=>dir,v=>{ dir=v; store.set("dir",v); });
     seg($("unitSeg"),[["usd","$"],["pct","%"]],()=>unit,v=>{ unit=v; store.set("unit",v); });
     $("minVal").textContent="\u2265 "+minLabel().replace(/\.00$/,"");
     $("mine").setAttribute("aria-pressed",String(mineOnly)); $("sort").setAttribute("aria-pressed",String(byPct));
-    $("sort").textContent=byPct?"Sorted by %":"Sort by %";
+    $("sort").textContent=byPct?T("Sorted by %"):T("Sort by %");
     const list=$("list"); list.innerHTML=""; list.classList.toggle("enter",justLoaded); justLoaded=false;
     if(!data||!data.quotes||!data.quotes.length){
       showStatus();
-      list.appendChild(el("div","empty","No prices yet. In your GitHub repo open Actions, choose \u201cUpdate quotes\u201d and press Run workflow. Then refresh this page."));
+      list.appendChild(el("div","empty",T("No prices yet. In your GitHub repo open Actions, choose \u201cUpdate quotes\u201d and press Run workflow. Then refresh this page.")));
       $("summary").textContent=""; return;
     }
     const q=filtered();
     const ups=q.filter(x=>x.c>0).length, downs=q.filter(x=>x.c<0).length;
     showStatus();
     $("summary").textContent=view==="today"
-      ? q.length+" of "+data.quotes.length+" stocks moved at least "+minLabel()+" ("+ups+" up, "+downs+" down)"
-      : q.length+" of "+data.quotes.length+" stocks usually move at least "+minLabel()+" a day";
+      ? q.length+T(" of ")+data.quotes.length+T(" stocks moved at least ")+minLabel()+" ("+ups+T(" up, ")+downs+T(" down)")
+      : q.length+T(" of ")+data.quotes.length+T(" stocks usually move at least ")+minLabel()+T(" a day");
     if(!q.length){
-      list.appendChild(el("div","empty",mineOnly?"None of your starred stocks match. Turn off \u2605 Mine or lower the minimum.":"Nothing matches right now. Try a lower minimum."));
+      list.appendChild(el("div","empty",mineOnly?T("None of your starred stocks match. Turn off \u2605 Mine or lower the minimum."):T("Nothing matches right now. Try a lower minimum.")));
       return;
     }
     let rowIdx=0;
     q.forEach(x=>{
       const row=el("div","item"), up=x.c>=0; row.style.setProperty("--i",Math.min(rowIdx++,14));
-      const st=el("button","star"+(stars.has(x.t)?" on":""),stars.has(x.t)?"\u2605":"\u2606"); st.setAttribute("aria-label",(stars.has(x.t)?"Unstar ":"Star ")+x.t);
+      const st=el("button","star"+(stars.has(x.t)?" on":""),stars.has(x.t)?"\u2605":"\u2606"); st.setAttribute("aria-label",(stars.has(x.t)?T("Unstar "):T("Star "))+x.t);
       st.onclick=()=>{ if(stars.has(x.t)) stars.delete(x.t); else stars.add(x.t); store.set("stars",[...stars]); render(); };
       const tk=el("div","tk"), nm=names[x.t];
       if(nm){ const l1=el("div","l1"); l1.appendChild(el("b",null,x.t)); l1.appendChild(el("i","px",money(x.p))); tk.appendChild(l1); tk.appendChild(el("span","nm",nm[0])); }
@@ -377,7 +669,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:360px;back
       if(view==="today"){
         chg.appendChild(el("b",up?"up":"down",money(x.c,true))); chg.appendChild(el("span",up?"up":"down",pctText(x.pct)));
       }else{
-        chg.appendChild(el("b","neu","\u00b1"+money(x.avg))); chg.appendChild(el("span",up?"up":"down","today "+money(x.c,true)));
+        chg.appendChild(el("b","neu","\u00b1"+money(x.avg))); chg.appendChild(el("span",up?"up":"down",T("today ")+money(x.c,true)));
       }
       row.appendChild(st); row.appendChild(tk); row.appendChild(sparkSvg(x.spark,up)); row.appendChild(chg);
       row.style.cursor="pointer";
@@ -390,7 +682,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:360px;back
   function showWarn(){
     const w=$("warn"); let msg="";
     if(data&&data.last_error) msg=data.last_error;
-    else if(data&&data.generated_at&&(Date.now()-new Date(data.generated_at).getTime())>3*86400000) msg="The data is more than 3 days old. Check that the GitHub workflow is still running.";
+    else if(data&&data.generated_at&&(Date.now()-new Date(data.generated_at).getTime())>3*86400000) msg=T("The data is more than 3 days old. Check that the GitHub workflow is still running.");
     w.textContent=msg; w.classList.toggle("hidden",!msg);
   }
 
@@ -400,9 +692,9 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:360px;back
       const r=await fetch("data/quotes.json?t="+Date.now(),{cache:"no-store"});
       if(!r.ok) throw new Error("HTTP "+r.status);
       data=await r.json(); loadedAt=Date.now(); justLoaded=true; good=true;
-    }catch(e){ if(!data){ $("status").textContent="Could not load data"; } }
+    }catch(e){ if(!data){ $("status").textContent=T("Could not load data"); } }
     btn.classList.remove("spin"); showWarn(); render();
-    if(good&&manual===true){ btn.classList.add("ok"); setTimeout(()=>btn.classList.remove("ok"),1300); flash("Latest saved prices loaded. New ones arrive about every 30 min while the US market is open."); }
+    if(good&&manual===true){ btn.classList.add("ok"); setTimeout(()=>btn.classList.remove("ok"),1300); flash(T("Latest saved prices loaded. New ones arrive about every 30 min while the US market is open.")); }
   }
 
   $("refresh").onclick=()=>load(true);
@@ -425,12 +717,12 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:360px;back
     const stop=Math.max(0.01,entry-p.stopK*move);
     const R=p.account*p.riskPct/100;
     const capPos=p.account*p.maxPosPct/100, cap=Math.max(0,Math.min(p.cash,capPos));
-    if(cap<=0) return {error:"No cash or position cap available. Update Plan."};
+    if(cap<=0) return {error:T("No cash or position cap available. Update Plan.")};
     const loss=A=>{ const e=econ(A,entry,p); return e.cashOut-e.net(stop); };
     let A, bind;
-    if(loss(cap)<=R){ A=cap; bind=p.cash<=capPos?"your available cash":"your max position size"; }
-    else{ let lo=0,hi=cap; for(let i=0;i<60;i++){ const mid=(lo+hi)/2; if(loss(mid)>R) hi=mid; else lo=mid; } A=lo; bind="your risk per trade"; }
-    if(A<1) return {error:"With this stop and your risk budget the position would be under $1. Raise the risk % or widen the budget in Plan."};
+    if(loss(cap)<=R){ A=cap; bind=p.cash<=capPos?T("your available cash"):T("your max position size"); }
+    else{ let lo=0,hi=cap; for(let i=0;i<60;i++){ const mid=(lo+hi)/2; if(loss(mid)>R) hi=mid; else lo=mid; } A=lo; bind=T("your risk per trade"); }
+    if(A<1) return {error:T("With this stop and your risk budget the position would be under $1. Raise the risk % or widen the budget in Plan.")};
     const e=econ(A,entry,p), target=entry+p.rr*(entry-stop), lossAt=loss(A);
     const breakEven=(e.cashOut+p.orderFee+e.wd)/(e.shares*(1-e.r));
     return {entry,stop,stopPct:(entry-stop)/entry*100,move,A,shares:e.shares,cashOut:e.cashOut,bind,
@@ -449,9 +741,9 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:360px;back
     const posTotal=list.reduce((a,o)=>a+(o.value||0),0), total=posTotal+p.cash;
     list.forEach(o=>{ if(!o.q) return; o.weight=o.value/total*100; o.flags=[];
       const capVal=p.maxPosPct/100*total;
-      if(o.value>capVal){ const S=o.value-capVal; o.flags.push({k:"cap",S,shares:S/o.q.p,net:S*(1-p.regPerM/1e6)-p.orderFee,text:"Over your "+p.maxPosPct+"% cap"}); }
-      if(o.grossPct>=p.tpPct){ const S=Math.min(o.cost,o.value); o.flags.push({k:"tp",S,shares:S/o.q.p,net:S*(1-p.regPerM/1e6)-p.orderFee,text:"Up "+o.grossPct.toFixed(1)+"%: sell enough to take your original money out"}); }
-      if(o.q.p<=o.avg*(1-p.stopPct/100)){ const S=o.value; o.flags.push({k:"stop",S,shares:o.shares,net:S*(1-p.regPerM/1e6)-p.orderFee,text:"Below your "+p.stopPct+"% stop from your average price"}); }
+      if(o.value>capVal){ const S=o.value-capVal; o.flags.push({k:"cap",S,shares:S/o.q.p,net:S*(1-p.regPerM/1e6)-p.orderFee,text:T("Over your ")+p.maxPosPct+T("% cap")}); }
+      if(o.grossPct>=p.tpPct){ const S=Math.min(o.cost,o.value); o.flags.push({k:"tp",S,shares:S/o.q.p,net:S*(1-p.regPerM/1e6)-p.orderFee,text:T("Up ")+o.grossPct.toFixed(1)+T("%: sell enough to take your original money out")}); }
+      if(o.q.p<=o.avg*(1-p.stopPct/100)){ const S=o.value; o.flags.push({k:"stop",S,shares:o.shares,net:S*(1-p.regPerM/1e6)-p.orderFee,text:T("Below your ")+p.stopPct+T("% stop from your average price")}); }
       o.room=Math.max(0,Math.min(p.cash,capVal-o.value));
     });
     return {list,posTotal,total};
@@ -463,32 +755,32 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:360px;back
   function aboutBlock(x){
     const nm=names[x.t], d=el("div","about");
     if(nm){ const h=el("div"); h.appendChild(el("b",null,nm[0])); h.appendChild(el("span","stag",nm[2])); d.appendChild(h); d.appendChild(el("p",null,nm[1])); }
-    else d.appendChild(el("p",null,x.t+": no description saved. Add it to names.json."));
-    const a=el("a",null,"See news on Yahoo Finance"); a.href="https://finance.yahoo.com/quote/"+encodeURIComponent(x.t)+"/news"; a.target="_blank"; a.rel="noopener noreferrer"; d.appendChild(a);
+    else d.appendChild(el("p",null,x.t+T(": no description saved. Add it to names.json.")));
+    const a=el("a",null,T("See news on Yahoo Finance")); a.href="https://finance.yahoo.com/quote/"+encodeURIComponent(x.t)+"/news"; a.target="_blank"; a.rel="noopener noreferrer"; d.appendChild(a);
     return d;
   }
   function panelFor(x){
     const pn=el("div","panel"); pn.appendChild(aboutBlock(x));
     if(!plan.touched){
-      pn.appendChild(el("p","hint2","These numbers use placeholder values. Set your real account size, cash and risk rules in Plan first."));
-      const bx=el("div","btns"); const b=el("button","btn ghost","Open Plan"); b.onclick=()=>{ tab="plan"; store.set("tab",tab); render(); }; bx.appendChild(b);
-      const w2=el("button","btn","What if I put in\u2026"); w2.onclick=()=>goWhatIf(x); bx.appendChild(w2); pn.appendChild(bx); return pn;
+      pn.appendChild(el("p","hint2",T("These numbers use placeholder values. Set your real account size, cash and risk rules in Plan first.")));
+      const bx=el("div","btns"); const b=el("button","btn ghost",T("Open Plan")); b.onclick=()=>{ tab="plan"; store.set("tab",tab); render(); }; bx.appendChild(b);
+      const w2=el("button","btn",T("What if I put in\u2026")); w2.onclick=()=>goWhatIf(x); bx.appendChild(w2); pn.appendChild(bx); return pn;
     }
     const r=sizeTrade(x,plan);
-    pn.appendChild(el("h3",null,"If you buy "+x.t+" with your rules"));
+    pn.appendChild(el("h3",null,T("If you buy ")+x.t+T(" with your rules")));
     if(r.error){ pn.appendChild(el("p","hint2",r.error)); return pn; }
-    pn.appendChild(el("div","big-amt","Put in "+usd(r.A)));
-    pn.appendChild(el("p","hint2","About "+r.shares.toFixed(4)+" shares at "+usd(r.entry)+". Limited by "+r.bind+"."));
-    kv(pn,"Stop price",usd(r.stop)+" (\u2212"+r.stopPct.toFixed(1)+"%)");
-    kv(pn,"If stopped out",usd(-r.lossAt,true)+" ("+r.lossPct.toFixed(2)+"% of account)");
-    kv(pn,"Target ("+plan.rr+":1)",usd(r.target)+"  \u2192  "+usd(r.gainAtTarget,true)+" net");
-    kv(pn,"Break-even price",usd(r.breakEven)+" ("+(r.breakEvenPct>=0?"+":"")+r.breakEvenPct.toFixed(2)+"%)");
-    kv(pn,"Estimated fees, in and out",usd(r.feesRound));
-    kv(pn,"Cash left after buying",usd(r.cashLeft));
-    pn.appendChild(el("p","hint2","Stop = price minus "+plan.stopK+"\u00d7 its typical daily move ("+usd(r.move)+"). Change the rules in Plan."));
-    const row=el("div","btns"); const add=el("button","btn","I bought it: add to Positions");
+    pn.appendChild(el("div","big-amt",T("Put in ")+usd(r.A)));
+    pn.appendChild(el("p","hint2",T("About ")+r.shares.toFixed(4)+T(" shares at ")+usd(r.entry)+T(". Limited by ")+r.bind+"."));
+    kv(pn,T("Stop price"),usd(r.stop)+" (\u2212"+r.stopPct.toFixed(1)+"%)");
+    kv(pn,T("If stopped out"),usd(-r.lossAt,true)+" ("+r.lossPct.toFixed(2)+T("% of account)"));
+    kv(pn,T("Target (")+plan.rr+":1)",usd(r.target)+"  \u2192  "+usd(r.gainAtTarget,true)+T(" net"));
+    kv(pn,T("Break-even price"),usd(r.breakEven)+" ("+(r.breakEvenPct>=0?"+":"")+r.breakEvenPct.toFixed(2)+"%)");
+    kv(pn,T("Estimated fees, in and out"),usd(r.feesRound));
+    kv(pn,T("Cash left after buying"),usd(r.cashLeft));
+    pn.appendChild(el("p","hint2",T("Stop = price minus ")+plan.stopK+T("\u00d7 its typical daily move (")+usd(r.move)+T("). Change the rules in Plan.")));
+    const row=el("div","btns"); const add=el("button","btn",T("I bought it: add to Positions"));
     add.onclick=()=>{ lots.push({id:Date.now(),t:x.t,usd:+r.A.toFixed(2),price:x.p,date:new Date().toISOString().slice(0,10)}); logMove({date:new Date().toISOString().slice(0,10),type:"buy",t:x.t,usd:+r.A.toFixed(2),price:x.p,shares:r.A/x.p}); saveLots(); tab="pos"; store.set("tab",tab); render(); };
-    const w2=el("button","btn ghost","What if I put in\u2026"); w2.onclick=()=>goWhatIf(x);
+    const w2=el("button","btn ghost",T("What if I put in\u2026")); w2.onclick=()=>goWhatIf(x);
     row.appendChild(add); row.appendChild(w2); pn.appendChild(row);
     return pn;
   }
@@ -498,12 +790,12 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:360px;back
   function helpCard(key,title,paras){
     const hidden=store.get("helpHidden",{});
     if(hidden[key]){
-      const b=el("button","link-btn","Show help"); b.onclick=()=>{ hidden[key]=false; store.set("helpHidden",hidden); render(); };
+      const b=el("button","link-btn",T("Show help")); b.onclick=()=>{ hidden[key]=false; store.set("helpHidden",hidden); render(); };
       return b;
     }
     const c=el("div","card help"); c.appendChild(el("h2",null,title));
     paras.forEach(t=>c.appendChild(el("p","helptext",t)));
-    const row=el("div","btns"); const b=el("button","btn ghost","Got it, hide this");
+    const row=el("div","btns"); const b=el("button","btn ghost",T("Got it, hide this"));
     b.onclick=()=>{ hidden[key]=true; store.set("helpHidden",hidden); render(); };
     row.appendChild(b); c.appendChild(row); return c;
   }
@@ -511,148 +803,148 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:360px;back
   // ===== Positions tab =====
   function renderPos(){
     const box=$("posPane"); box.innerHTML="";
-    box.appendChild(helpCard("pos","What Positions is for",[
-      "It is a notebook of what you already bought. Add each buy with the USD you put in and the price you paid. Different prices and dates are fine: Delta groups them by stock.",
-      "It shows whether you are up or down now, also after selling costs, and what share of your portfolio each stock takes.",
-      "When a stock crosses one of your rules from Plan, it tells you how many dollars to sell and what you would receive after fees. The rules are: bigger than your max per stock, up enough to take your original money out, or below your stop.",
-      "Example: you put $100 into NVDA at $150 and it is now $190. You are up about $26.67 (+26.7%). If your take-profit trigger is 20%, Delta suggests selling $100 to take your original money out and keep the rest running.",
-      "Your buys stay in this browser only."
+    box.appendChild(helpCard("pos",T("What Positions is for"),[
+      T("It is a notebook of what you already bought. Add each buy with the USD you put in and the price you paid. Different prices and dates are fine: Delta groups them by stock."),
+      T("It shows whether you are up or down now, also after selling costs, and what share of your portfolio each stock takes."),
+      T("When a stock crosses one of your rules from Plan, it tells you how many dollars to sell and what you would receive after fees. The rules are: bigger than your max per stock, up enough to take your original money out, or below your stop."),
+      T("Example: you put $100 into NVDA at $150 and it is now $190. You are up about $26.67 (+26.7%). If your take-profit trigger is 20%, Delta suggests selling $100 to take your original money out and keep the rest running."),
+      T("Your buys stay in this browser only.")
     ]));
     const pv=positionsView(plan), qm=quoteMap();
     // summary
     const dayTot=pv.list.reduce((a,o)=>a+(o.day||0),0), grossTot=pv.list.reduce((a,o)=>a+(o.gross||0),0), costTot=pv.list.reduce((a,o)=>a+o.cost,0);
     const tiles=el("div","tiles");
     function tile(n,l,cls){ const t=el("div","tile"); t.appendChild(el("div","n"+(cls?" "+cls:""),n)); t.appendChild(el("div","l",l)); tiles.appendChild(t); }
-    tile(usd(pv.total),"Total (positions + cash)");
-    tile(usd(dayTot,true),"Today",dayTot>=0?"up":"down");
-    tile(usd(grossTot,true),"Gross P/L",grossTot>=0?"up":"down");
-    tile(usd(plan.cash),"Cash for new trades");
+    tile(usd(pv.total),T("Total (positions + cash)"));
+    tile(usd(dayTot,true),T("Today"),dayTot>=0?"up":"down");
+    tile(usd(grossTot,true),T("Gross P/L"),grossTot>=0?"up":"down");
+    tile(usd(plan.cash),T("Cash for new trades"));
     box.appendChild(tiles);
     // add form
-    const f=el("div","card"); f.appendChild(el("h2",null,"Add a buy"));
+    const f=el("div","card"); f.appendChild(el("h2",null,T("Add a buy")));
     const dl=document.createElement("datalist"); dl.id="tks"; ((data&&data.quotes)||[]).forEach(q=>{ const o=document.createElement("option"); o.value=q.t; dl.appendChild(o); }); f.appendChild(dl);
-    let side="buy"; const sg=el("div","btns"); const bB=el("button","btn2","Buy"), bS=el("button","btn2","Sell"); sg.appendChild(bB); sg.appendChild(bS); f.appendChild(sg);
+    let side="buy"; const sg=el("div","btns"); const bB=el("button","btn2",T("Buy")), bS=el("button","btn2",T("Sell")); sg.appendChild(bB); sg.appendChild(bS); f.appendChild(sg);
     function field(label,input){ const r=el("div","frow"); const l=el("label",null,label); r.appendChild(l); r.appendChild(input); f.appendChild(r); return input; }
-    const iT=document.createElement("input"); iT.type="text"; iT.setAttribute("list","tks"); iT.placeholder="NVDA"; iT.autocapitalize="characters"; field("Ticker",iT);
-    const iU=document.createElement("input"); iU.type="number"; iU.step="any"; iU.inputMode="decimal"; iU.placeholder="100"; field("USD invested",iU);
-    const iP=document.createElement("input"); iP.type="number"; iP.step="any"; iP.inputMode="decimal"; iP.placeholder="price paid"; field("Price paid per share",iP);
-    const iD=document.createElement("input"); iD.type="date"; iD.value=new Date().toISOString().slice(0,10); field("Date",iD);
-    function setSide(v){ side=v; bB.style.outline=v==="buy"?"2px solid #22c55e":"none"; bS.style.outline=v==="sell"?"2px solid #f97316":"none"; f.querySelector("h2").textContent=v==="buy"?"Add a buy":"Record a sale"; iU.parentNode.firstChild.textContent=v==="buy"?"USD invested":"USD received"; iP.parentNode.firstChild.textContent=v==="buy"?"Price paid per share":"Price sold per share"; add.textContent=v==="buy"?"Add":"Record sale"; }
+    const iT=document.createElement("input"); iT.type="text"; iT.setAttribute("list","tks"); iT.placeholder="NVDA"; iT.autocapitalize="characters"; field(T("Ticker"),iT);
+    const iU=document.createElement("input"); iU.type="number"; iU.step="any"; iU.inputMode="decimal"; iU.placeholder="100"; field(T("USD invested"),iU);
+    const iP=document.createElement("input"); iP.type="number"; iP.step="any"; iP.inputMode="decimal"; iP.placeholder=T("price paid"); field(T("Price paid per share"),iP);
+    const iD=document.createElement("input"); iD.type="date"; iD.value=new Date().toISOString().slice(0,10); field(T("Date"),iD);
+    function setSide(v){ side=v; bB.style.outline=v==="buy"?"2px solid #22c55e":"none"; bS.style.outline=v==="sell"?"2px solid #f97316":"none"; f.querySelector("h2").textContent=v==="buy"?T("Add a buy"):T("Record a sale"); iU.parentNode.firstChild.textContent=v==="buy"?T("USD invested"):T("USD received"); iP.parentNode.firstChild.textContent=v==="buy"?T("Price paid per share"):T("Price sold per share"); add.textContent=v==="buy"?T("Add"):T("Record sale"); }
     bB.onclick=()=>setSide("buy"); bS.onclick=()=>setSide("sell");
     iT.addEventListener("change",()=>{ const q=qm[iT.value.trim().toUpperCase()]; if(q&&!iP.value) iP.value=q.p; });
-    const msg=el("p","hint2"); const row=el("div","btns"); const add=el("button","btn","Add"); row.appendChild(add); f.appendChild(row); f.appendChild(msg);
+    const msg=el("p","hint2"); const row=el("div","btns"); const add=el("button","btn",T("Add")); row.appendChild(add); f.appendChild(row); f.appendChild(msg);
     // --- read a purchase from a screenshot (Gemini vision) ---
-    const scan=el("button","btn2","Read from screenshot"); const file=document.createElement("input"); file.type="file"; file.accept="image/*"; file.style.display="none";
+    const scan=el("button","btn2",T("Read from screenshot")); const file=document.createElement("input"); file.type="file"; file.accept="image/*"; file.style.display="none";
     row.insertBefore(scan,add); f.appendChild(file);
     const keyBox=el("div"); keyBox.style.display="none";
-    const iK=document.createElement("input"); iK.type="password"; iK.placeholder="Gemini API key"; iK.autocomplete="off"; iK.style.cssText="width:100%;margin-top:8px";
-    keyBox.appendChild(iK); keyBox.appendChild(el("p","hint2","The key stays in this device only. The screenshot is sent to Google's Gemini to read it; nothing is stored there by Delta. Cover anything you don't want to share.")); f.appendChild(keyBox);
-    function shrink(fl){ return new Promise((ok,no)=>{ const im=new Image(), u=URL.createObjectURL(fl); im.onload=()=>{ const k=Math.min(1,1600/Math.max(im.width,im.height)), c=document.createElement("canvas"); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext("2d").drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u); ok(c.toDataURL("image/jpeg",.85).split(",")[1]); }; im.onerror=()=>no(new Error("Could not open that image.")); im.src=u; }); }
+    const iK=document.createElement("input"); iK.type="password"; iK.placeholder=T("Gemini API key"); iK.autocomplete="off"; iK.style.cssText="width:100%;margin-top:8px";
+    keyBox.appendChild(iK); keyBox.appendChild(el("p","hint2",T("The key stays in this device only. The screenshot is sent to Google's Gemini to read it; nothing is stored there by Delta. Cover anything you don't want to share."))); f.appendChild(keyBox);
+    function shrink(fl){ return new Promise((ok,no)=>{ const im=new Image(), u=URL.createObjectURL(fl); im.onload=()=>{ const k=Math.min(1,1600/Math.max(im.width,im.height)), c=document.createElement("canvas"); c.width=Math.round(im.width*k); c.height=Math.round(im.height*k); c.getContext("2d").drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u); ok(c.toDataURL("image/jpeg",.85).split(",")[1]); }; im.onerror=()=>no(new Error(T("Could not open that image."))); im.src=u; }); }
     async function readShot(fl){
       const key=(iK.value.trim()||store.get("key","")||"").trim();
-      if(!key){ keyBox.style.display="block"; msg.textContent="Paste your Gemini API key once, then choose the screenshot again."; return; }
+      if(!key){ keyBox.style.display="block"; msg.textContent=T("Paste your Gemini API key once, then choose the screenshot again."); return; }
       store.set("key",key);
-      msg.textContent="Reading screenshot…";
+      msg.textContent=T("Reading screenshot…");
       try{
         const b64=await shrink(fl), model=store.get("model","gemini-2.5-flash");
         const prompt="This is a screenshot of a stock or crypto purchase or sale from a brokerage app (e.g. Hapi). Extract ONE transaction. Return JSON with: side ('buy' or 'sell'), ticker (symbol only, uppercase, e.g. NVDA or SOL), usd (total USD amount spent on a buy, or received from a sell, number), price (USD price per share/unit, number), shares (quantity bought or sold, number), date (YYYY-MM-DD). Use null for anything not clearly visible. Never guess.";
         const r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:"image/jpeg",data:b64}}]}],generationConfig:{responseMimeType:"application/json",temperature:0}})});
-        if(!r.ok){ const e=await r.text(); throw new Error(r.status===400||r.status===403?"Gemini rejected the key or request ("+r.status+").":"Gemini error "+r.status+". "+e.slice(0,120)); }
+        if(!r.ok){ const e=await r.text(); throw new Error(r.status===400||r.status===403?T("Gemini rejected the key or request (")+r.status+").":T("Gemini error ")+r.status+". "+e.slice(0,120)); }
         const j=await r.json(); const txt=(((j.candidates||[])[0]||{}).content||{}).parts; const raw=(txt||[]).map(x=>x.text||"").join("");
-        let o; try{ o=JSON.parse(raw.replace(/^```json|```$/g,"").trim()); }catch(e){ throw new Error("Could not read the answer. Try a clearer screenshot."); }
+        let o; try{ o=JSON.parse(raw.replace(/^```json|```$/g,"").trim()); }catch(e){ throw new Error(T("Could not read the answer. Try a clearer screenshot.")); }
         if(Array.isArray(o)) o=o[0]||{};
         const num=v=>{ const n=typeof v==="number"?v:parseFloat(String(v==null?"":v).replace(/[^0-9.\-]/g,"")); return n>0?n:null; };
         if(/^sell/i.test(String(o.side||""))) setSide("sell"); else if(/^buy/i.test(String(o.side||""))) setSide("buy");
         let t=String(o.ticker||"").trim().toUpperCase(), u=num(o.usd), pr=num(o.price), sh=num(o.shares);
         if(t&&!qm[t]&&qm[t+"-USD"]) t+="-USD";
         if(!pr&&u&&sh) pr=u/sh; if(!u&&pr&&sh) u=pr*sh;
-        const got=[]; if(t){ iT.value=t; got.push("ticker"); } if(u){ iU.value=Math.round(u*100)/100; got.push("USD"); } if(pr){ iP.value=Math.round(pr*10000)/10000; got.push("price"); }
-        if(/^\d{4}-\d{2}-\d{2}$/.test(o.date||"")){ iD.value=o.date; got.push("date"); }
-        const miss=[]; if(!t) miss.push("ticker"); if(!u) miss.push("USD"); if(!pr) miss.push("price");
-        msg.textContent=got.length?("Filled: "+got.join(", ")+"."+(miss.length?" Missing: "+miss.join(", ")+".":"")+" Check the numbers, then tap Add."):"I could not find a purchase in that image.";
-      }catch(e){ msg.textContent=(e&&e.message)||"Something went wrong."; }
+        const got=[]; if(t){ iT.value=t; got.push(T("ticker")); } if(u){ iU.value=Math.round(u*100)/100; got.push(T("USD")); } if(pr){ iP.value=Math.round(pr*10000)/10000; got.push(T("price")); }
+        if(/^\d{4}-\d{2}-\d{2}$/.test(o.date||"")){ iD.value=o.date; got.push(T("date")); }
+        const miss=[]; if(!t) miss.push(T("ticker")); if(!u) miss.push(T("USD")); if(!pr) miss.push(T("price"));
+        msg.textContent=got.length?(T("Filled: ")+got.join(", ")+"."+(miss.length?T(" Missing: ")+miss.join(", ")+".":"")+T(" Check the numbers, then tap Add.")):T("I could not find a purchase in that image.");
+      }catch(e){ msg.textContent=(e&&e.message)||T("Something went wrong."); }
     }
     scan.onclick=()=>{ file.value=""; file.click(); };
     file.onchange=()=>{ if(file.files&&file.files[0]) readShot(file.files[0]); };
     setSide("buy");
     add.onclick=()=>{
       const t=iT.value.trim().toUpperCase(), u=parseFloat(iU.value), pr=parseFloat(iP.value);
-      if(!t||!(u>0)||!(pr>0)){ msg.textContent=side==="buy"?"Enter a ticker, the USD you invested and the price you paid.":"Enter a ticker, the USD you received and the price you sold at."; return; }
+      if(!t||!(u>0)||!(pr>0)){ msg.textContent=side==="buy"?T("Enter a ticker, the USD you invested and the price you paid."):T("Enter a ticker, the USD you received and the price you sold at."); return; }
       const dte=iD.value||new Date().toISOString().slice(0,10);
       if(side==="sell"){
         const mine=lots.filter(l=>l.t===t), held=mine.reduce((a,l)=>a+l.usd/l.price,0);
-        if(!held){ msg.textContent="You have no "+t+" in Positions."; return; }
-        let sh=u/pr; if(sh>held*1.0005){ msg.textContent="You hold "+held.toFixed(4)+" shares of "+t+" but this sale is "+sh.toFixed(4)+"."; return; }
+        if(!held){ msg.textContent=T("You have no ")+t+T(" in Positions."); return; }
+        let sh=u/pr; if(sh>held*1.0005){ msg.textContent=T("You hold ")+held.toFixed(4)+T(" shares of ")+t+T(" but this sale is ")+sh.toFixed(4)+"."; return; }
         sh=Math.min(sh,held); const frac=sh/held, cost=mine.reduce((a,l)=>a+l.usd,0)*frac, fee=plan.orderFee+u*plan.regPerM/1e6;
         sells.unshift({id:Date.now(),t,usd:u,price:pr,shares:sh,date:dte,cost:cost,fee:fee,realized:u-fee-cost,prev:mine});
         lots=frac>=0.9999?lots.filter(l=>l.t!==t):lots.map(l=>l.t===t?Object.assign({},l,{usd:+(l.usd*(1-frac)).toFixed(6)}):l);
         logMove({date:dte,type:"sell",t:t,usd:u,price:pr,shares:sh}); saveLots(); saveSells(); render(); return;
       }
-      if(lots.some(l=>l.t===t&&Math.abs(l.usd-u)<0.015&&l.date===dte)&&!confirm("You already have a "+t+" buy of "+usd(u)+" on "+dte+". Add it again?")) return;
+      if(lots.some(l=>l.t===t&&Math.abs(l.usd-u)<0.015&&l.date===dte)&&!confirm(T("You already have a ")+t+T(" buy of ")+usd(u)+T(" on ")+dte+T(". Add it again?"))) return;
       lots.push({id:Date.now(),t,usd:u,price:pr,date:dte}); logMove({date:dte,type:"buy",t:t,usd:u,price:pr,shares:u/pr}); saveLots(); render();
     };
     box.appendChild(f);
     // positions
-    const g=el("div","card"); g.appendChild(el("h2",null,"Your positions"));
-    if(!pv.list.length) g.appendChild(el("p","hint2","Add your buys one by one, even if you entered at different prices and dates. Delta groups them by stock."));
+    const g=el("div","card"); g.appendChild(el("h2",null,T("Your positions")));
+    if(!pv.list.length) g.appendChild(el("p","hint2",T("Add your buys one by one, even if you entered at different prices and dates. Delta groups them by stock.")));
     pv.list.sort((a,b)=>(b.value||0)-(a.value||0)).forEach(o=>{
       const d=el("div","pos"), h=el("div","pos-h");
       const hl=el("div"); hl.appendChild(el("b",null,o.t)); const pnm=names[o.t]; if(pnm) hl.appendChild(el("div","hint2",pnm[0]+" \u00b7 "+pnm[1])); h.appendChild(hl);
       if(o.q){ const v=el("span",null,usd(o.value)); h.appendChild(v); }
       d.appendChild(h);
-      if(!o.q){ d.appendChild(el("p","hint2","No price for "+o.t+". Add it to tickers.txt in your repository so Delta can track it.")); }
+      if(!o.q){ d.appendChild(el("p","hint2",T("No price for ")+o.t+T(". Add it to tickers.txt in your repository so Delta can track it."))); }
       else{
-        kv(d,"Shares / average price",o.shares.toFixed(4)+" @ "+usd(o.avg));
-        kv(d,"Now",usd(o.q.p)+" ("+usd(o.q.c,true)+" today)");
-        kv(d,"P/L",usd(o.gross,true)+" ("+(o.grossPct>=0?"+":"")+o.grossPct.toFixed(1)+"%)");
-        kv(d,"P/L if sold now, after fees",usd(o.netIfSold,true));
-        kv(d,"Share of portfolio",o.weight.toFixed(1)+"%");
-        kv(d,"Room to add under your cap",usd(o.room));
+        kv(d,T("Shares / average price"),o.shares.toFixed(4)+" @ "+usd(o.avg));
+        kv(d,T("Now"),usd(o.q.p)+" ("+usd(o.q.c,true)+T(" today)"));
+        kv(d,T("P/L"),usd(o.gross,true)+" ("+(o.grossPct>=0?"+":"")+o.grossPct.toFixed(1)+"%)");
+        kv(d,T("P/L if sold now, after fees"),usd(o.netIfSold,true));
+        kv(d,T("Share of portfolio"),o.weight.toFixed(1)+"%");
+        kv(d,T("Room to add under your cap"),usd(o.room));
         o.flags.forEach(fl=>{
           const x=el("div","flag"); x.appendChild(el("div",null,fl.text+"."));
-          const b=el("b",null,"Sell about "+usd(fl.S)+" ("+fl.shares.toFixed(4)+" shares), you receive about "+usd(fl.net)+" after fees.");
+          const b=el("b",null,T("Sell about ")+usd(fl.S)+" ("+fl.shares.toFixed(4)+T(" shares), you receive about ")+usd(fl.net)+T(" after fees."));
           x.appendChild(b); d.appendChild(x);
         });
       }
       o.lots.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).forEach(l=>{
         const r=el("div","lot"); r.appendChild(el("span",null,(l.date||"")+" \u00b7 "+usd(l.usd)+" @ "+usd(l.price)));
-        const x=el("button",null,"Remove"); x.onclick=()=>{ if(confirm("Remove this buy?")){ lots=lots.filter(z=>z.id!==l.id); logMove({date:new Date().toISOString().slice(0,10),type:"remove buy",t:l.t,usd:l.usd,price:l.price,shares:l.usd/l.price,note:"bought "+l.date}); saveLots(); render(); } };
+        const x=el("button",null,T("Remove")); x.onclick=()=>{ if(confirm(T("Remove this buy?"))){ lots=lots.filter(z=>z.id!==l.id); logMove({date:new Date().toISOString().slice(0,10),type:"remove buy",t:l.t,usd:l.usd,price:l.price,shares:l.usd/l.price,note:"bought "+l.date}); saveLots(); render(); } };
         r.appendChild(x); d.appendChild(r);
       });
       g.appendChild(d);
     });
     box.appendChild(g);
     if(sells.length){
-      const h=el("div","card"); const tot=sells.reduce((a,x)=>a+x.realized,0); h.appendChild(el("h2",null,"Sales history"));
-      kv(h,"Realized so far, after fees",usd(tot,true));
+      const h=el("div","card"); const tot=sells.reduce((a,x)=>a+x.realized,0); h.appendChild(el("h2",null,T("Sales history")));
+      kv(h,T("Realized so far, after fees"),usd(tot,true));
       sells.forEach((x,i)=>{
-        const r=el("div","lot"); r.appendChild(el("span",null,x.date+" \u00b7 sold "+x.t+" "+usd(x.usd)+" @ "+usd(x.price)+" \u00b7 "+usd(x.realized,true)));
-        if(x.prev&&sells.findIndex(z=>z.t===x.t)===i){ const u=el("button",null,"Undo"); u.onclick=()=>{ if(confirm("Undo this sale and restore the "+x.t+" position?")){ lots=lots.filter(l=>l.t!==x.t).concat(x.prev); sells.splice(i,1); logMove({date:new Date().toISOString().slice(0,10),type:"undo sale",t:x.t,usd:x.usd,price:x.price,shares:x.shares}); saveLots(); saveSells(); render(); } }; r.appendChild(u); }
+        const r=el("div","lot"); r.appendChild(el("span",null,x.date+T(" \u00b7 sold ")+x.t+" "+usd(x.usd)+" @ "+usd(x.price)+" \u00b7 "+usd(x.realized,true)));
+        if(x.prev&&sells.findIndex(z=>z.t===x.t)===i){ const u=el("button",null,T("Undo")); u.onclick=()=>{ if(confirm(T("Undo this sale and restore the ")+x.t+T(" position?"))){ lots=lots.filter(l=>l.t!==x.t).concat(x.prev); sells.splice(i,1); logMove({date:new Date().toISOString().slice(0,10),type:"undo sale",t:x.t,usd:x.usd,price:x.price,shares:x.shares}); saveLots(); saveSells(); render(); } }; r.appendChild(u); }
         h.appendChild(r);
       });
-      h.appendChild(el("p","hint2","Realized = what you received minus Hapi fees minus what those shares cost you (average cost). Taxes not included."));
+      h.appendChild(el("p","hint2",T("Realized = what you received minus Hapi fees minus what those shares cost you (average cost). Taxes not included.")));
       box.appendChild(h);
     }
-    if(pv.list.length) box.appendChild(el("p","note","Amounts to sell appear when a position crosses a rule you set in Plan (over your cap, up enough to take your money out, or below your stop). They are rule triggers, not predictions."));
+    if(pv.list.length) box.appendChild(el("p","note",T("Amounts to sell appear when a position crosses a rule you set in Plan (over your cap, up enough to take your money out, or below your stop). They are rule triggers, not predictions.")));
   }
 
   // ===== Plan tab =====
   const FIELDS=[
-    ["account","Account size (USD)","Everything you consider for these trades, cash plus positions.","$"],
-    ["cash","Cash available (USD)","What you can still put into new buys.","$"],
-    ["riskPct","Risk per trade (%)","Most you accept to lose on one buy if it hits your stop, as % of account.","%"],
-    ["maxPosPct","Max per position (%)","No single stock above this share of your portfolio.","%"],
-    ["stopK","Stop distance (\u00d7 daily move)","Stop = price minus this many typical daily moves.",""],
-    ["rr","Reward vs risk target (\u00d7)","Target price = entry + this many times the risk distance.",""],
-    ["tpPct","Take-profit trigger (% gain)","Flags a position once it is up this much.","%"],
-    ["stopPct","Stop on holdings (% loss)","Flags a position this far below your average price.","%"]
+    ["account",T("Account size (USD)"),T("Everything you consider for these trades, cash plus positions."),"$"],
+    ["cash",T("Cash available (USD)"),T("What you can still put into new buys."),"$"],
+    ["riskPct",T("Risk per trade (%)"),T("Most you accept to lose on one buy if it hits your stop, as % of account."),"%"],
+    ["maxPosPct",T("Max per position (%)"),T("No single stock above this share of your portfolio."),"%"],
+    ["stopK",T("Stop distance (\u00d7 daily move)"),T("Stop = price minus this many typical daily moves."),""],
+    ["rr",T("Reward vs risk target (\u00d7)"),T("Target price = entry + this many times the risk distance."),""],
+    ["tpPct",T("Take-profit trigger (% gain)"),T("Flags a position once it is up this much."),"%"],
+    ["stopPct",T("Stop on holdings (% loss)"),T("Flags a position this far below your average price."),"%"]
   ];
   const FEE_FIELDS=[
-    ["orderFee","Fee per order (USD)","Reviews of Hapi mention about $0.10 to $0.15 per order.","$"],
-    ["regPerM","Regulatory fee on sales (per $1M)","Small fee charged when you sell.","$"],
-    ["depPct","Deposit fee (%)","Only used if you turn on deposit fees below.","%"],
-    ["depMin","Deposit fee minimum (USD)","","$"],
-    ["wdAmt","Withdrawal fee (USD)","Only used if you turn it on. Reviews mention $4.99 to $10.","$"]
+    ["orderFee",T("Fee per order (USD)"),T("Reviews of Hapi mention about $0.10 to $0.15 per order."),"$"],
+    ["regPerM",T("Regulatory fee on sales (per $1M)"),T("Small fee charged when you sell."),"$"],
+    ["depPct",T("Deposit fee (%)"),T("Only used if you turn on deposit fees below."),"%"],
+    ["depMin",T("Deposit fee minimum (USD)"),"","$"],
+    ["wdAmt",T("Withdrawal fee (USD)"),T("Only used if you turn it on. Reviews mention $4.99 to $10."),"$"]
   ];
   function numRow(box,key,label,hint,list){
     const r=el("div","frow"), l=el("div"); l.appendChild(el("label",null,label)); if(hint) l.appendChild(el("small",null,hint));
@@ -668,48 +960,50 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:360px;back
   function renderPlan(){
     const box=$("planPane"); box.innerHTML="";
     const risk$=plan.account*plan.riskPct/100, cap$=plan.account*plan.maxPosPct/100;
-    box.appendChild(helpCard("plan","What Plan is for",[
-      "These are your own rules. Delta uses them in two places: the \u201cPut in $X\u201d suggestion when you tap a stock in Movers, and the sell flags in Positions.",
+    box.appendChild(helpCard("plan",T("What Plan is for"),[
+      T("These are your own rules. Delta uses them in two places: the \u201cPut in $X\u201d suggestion when you tap a stock in Movers, and the sell flags in Positions."),
       plan.touched
-        ? "With your numbers now: you accept losing up to "+usd(risk$)+" on one buy, and no single stock above "+usd(cap$)+". Delta sizes each buy so that hitting the stop loses about "+usd(risk$)+"."
-        : "Right now the numbers are placeholders. Example: with an account of $5,000, risk of 1% and a max of 25% per stock, Delta would never suggest more than $1,250 in one stock and would size the buy so that hitting the stop loses about $50.",
-      "The Hapi costs section below also feeds the What if tab. If you only use What if, that is the only part you need.",
-      "Change a number and it is saved. Nothing leaves your browser."
+        ? T("With your numbers now: you accept losing up to ")+usd(risk$)+T(" on one buy, and no single stock above ")+usd(cap$)+T(". Delta sizes each buy so that hitting the stop loses about ")+usd(risk$)+"."
+        : T("Right now the numbers are placeholders. Example: with an account of $5,000, risk of 1% and a max of 25% per stock, Delta would never suggest more than $1,250 in one stock and would size the buy so that hitting the stop loses about $50."),
+      T("The Hapi costs section below also feeds the What if tab. If you only use What if, that is the only part you need."),
+      T("Change a number and it is saved. Nothing leaves your browser.")
     ]));
-    const a=el("div","card"); a.appendChild(el("h2",null,"Your rules"));
-    a.appendChild(el("p","hint2","Delta calculates every amount from these numbers. The starting values are common conventions, not recommendations. Set what fits you."));
+    const a=el("div","card"); a.appendChild(el("h2",null,T("Your rules")));
+    a.appendChild(el("p","hint2",T("Delta calculates every amount from these numbers. The starting values are common conventions, not recommendations. Set what fits you.")));
     FIELDS.forEach(f=>numRow(a,f[0],f[1],f[2])); box.appendChild(a);
-    const b=el("div","card"); b.appendChild(el("h2",null,"Hapi costs"));
-    b.appendChild(el("p","hint2","Defaults come from third-party reviews of Hapi, not from Hapi's own fee page, and can vary by country. Check the fees in your app and edit them here."));
+    const b=el("div","card"); b.appendChild(el("h2",null,T("Hapi costs")));
+    b.appendChild(el("p","hint2",T("Defaults come from third-party reviews of Hapi, not from Hapi's own fee page, and can vary by country. Check the fees in your app and edit them here.")));
     FEE_FIELDS.forEach(f=>numRow(b,f[0],f[1],f[2]));
-    chkRow(b,"depFee","Include the deposit fee when sizing a buy");
-    chkRow(b,"wdFee","Include the withdrawal fee when selling");
-    b.appendChild(el("p","hint2","Taxes are not included."));
+    chkRow(b,"depFee",T("Include the deposit fee when sizing a buy"));
+    chkRow(b,"wdFee",T("Include the withdrawal fee when selling"));
+    b.appendChild(el("p","hint2",T("Taxes are not included.")));
     box.appendChild(b);
-    const ap=el("div","card"); ap.appendChild(el("h2",null,"Appearance"));
+    const ap=el("div","card"); ap.appendChild(el("h2",null,T("Appearance")));
     const apSeg=el("div","seg"); apSeg.style.margin="6px 0 10px"; ap.appendChild(apSeg);
-    ap.appendChild(el("p","hint2","Dark is Delta's look. Auto follows your iPhone.")); box.appendChild(ap);
-    seg(apSeg,[["dark","Dark"],["light","Light"],["auto","Auto"]],()=>appearance,v=>{ appearance=v; store.set("appearance",v); applyScheme(); });
-    const sc=el("div","card"); sc.appendChild(el("h2",null,"Google Sheet"));
-    sc.appendChild(el("p","hint2","Saves your buys, sales and plan in your Invest sheet so they survive a cleared browser and show on every device. You can also read them in the Sheet. After editing rows there, tap Load from Sheet."));
-    const iUrl=document.createElement("input"); iUrl.type="url"; iUrl.placeholder="Web app URL"; iUrl.value=sync.url||""; iUrl.style.cssText="width:100%;margin-top:8px";
-    const iTok=document.createElement("input"); iTok.type="password"; iTok.placeholder="Token"; iTok.value=sync.token||""; iTok.autocomplete="off"; iTok.style.cssText="width:100%;margin-top:8px";
+    ap.appendChild(el("p","hint2",T("Dark is Delta's look. Auto follows your iPhone."))); box.appendChild(ap);
+    seg(apSeg,[["dark",T("Dark")],["light",T("Light")],["auto",T("Auto")]],()=>appearance,v=>{ appearance=v; store.set("appearance",v); applyScheme(); });
+    const lc=el("div","card"); lc.appendChild(el("h2",null,T("Language"))); const lSeg=el("div","seg"); lSeg.style.margin="6px 0 10px"; lc.appendChild(lSeg); box.appendChild(lc);
+    seg(lSeg,[["en","English"],["es","Espa\u00f1ol"]],()=>LANG,v=>{ if(v!==LANG){ store.set("lang",v); location.reload(); } });
+    const sc=el("div","card"); sc.appendChild(el("h2",null,T("Google Sheet")));
+    sc.appendChild(el("p","hint2",T("Saves your buys, sales and plan in your Invest sheet so they survive a cleared browser and show on every device. You can also read them in the Sheet. After editing rows there, tap Load from Sheet.")));
+    const iUrl=document.createElement("input"); iUrl.type="url"; iUrl.placeholder=T("Web app URL"); iUrl.value=sync.url||""; iUrl.style.cssText="width:100%;margin-top:8px";
+    const iTok=document.createElement("input"); iTok.type="password"; iTok.placeholder=T("Token"); iTok.value=sync.token||""; iTok.autocomplete="off"; iTok.style.cssText="width:100%;margin-top:8px";
     sc.appendChild(iUrl); sc.appendChild(iTok);
-    const sr=el("div","btns"), sCon=el("button","btn",sync.url?"Save and sync":"Connect"), sLoad=el("button","btn2","Load from Sheet");
+    const sr=el("div","btns"), sCon=el("button","btn",sync.url?T("Save and sync"):T("Connect")), sLoad=el("button","btn2",T("Load from Sheet"));
     sr.appendChild(sCon); sr.appendChild(sLoad); sc.appendChild(sr);
-    syncEl=el("p","hint2",syncNote||"Not connected."); sc.appendChild(syncEl);
-    sCon.onclick=async()=>{ sync={url:iUrl.value.trim(),token:iTok.value.trim()}; store.set("sync",sync); if(!sync.url||!sync.token){ setNote("Enter both the URL and the token."); return; } await pullSheet(false); };
-    sLoad.onclick=()=>{ if(!sync.url||!sync.token){ setNote("Connect first."); return; } if(confirm("Replace what is on this device with what is in the Sheet?")) pullSheet(true); };
+    syncEl=el("p","hint2",syncNote||T("Not connected.")); sc.appendChild(syncEl);
+    sCon.onclick=async()=>{ sync={url:iUrl.value.trim(),token:iTok.value.trim()}; store.set("sync",sync); if(!sync.url||!sync.token){ setNote(T("Enter both the URL and the token.")); return; } await pullSheet(false); };
+    sLoad.onclick=()=>{ if(!sync.url||!sync.token){ setNote(T("Connect first.")); return; } if(confirm(T("Replace what is on this device with what is in the Sheet?"))) pullSheet(true); };
     box.appendChild(sc);
-    const c=el("div","card"); c.appendChild(el("h2",null,"Backup"));
-    c.appendChild(el("p","hint2","Your rules and buys live only in this browser. Copy a backup now and then, especially before clearing Safari data."));
-    const ta=document.createElement("textarea"); ta.className="hidden"; ta.placeholder="Paste a backup here";
-    const row=el("div","btns"), cp=el("button","btn ghost","Copy backup"), rs=el("button","btn ghost","Restore");
-    cp.onclick=()=>{ const txt=JSON.stringify({plan,lots,sells,moves,stars:[...stars]}); (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{ cp.textContent="Copied"; setTimeout(()=>cp.textContent="Copy backup",1500); }).catch(()=>{ ta.classList.remove("hidden"); ta.value=txt; }); };
+    const c=el("div","card"); c.appendChild(el("h2",null,T("Backup")));
+    c.appendChild(el("p","hint2",T("Your rules and buys live only in this browser. Copy a backup now and then, especially before clearing Safari data.")));
+    const ta=document.createElement("textarea"); ta.className="hidden"; ta.placeholder=T("Paste a backup here");
+    const row=el("div","btns"), cp=el("button","btn ghost",T("Copy backup")), rs=el("button","btn ghost",T("Restore"));
+    cp.onclick=()=>{ const txt=JSON.stringify({plan,lots,sells,moves,stars:[...stars]}); (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{ cp.textContent=T("Copied"); setTimeout(()=>cp.textContent=T("Copy backup"),1500); }).catch(()=>{ ta.classList.remove("hidden"); ta.value=txt; }); };
     rs.onclick=()=>{
-      if(ta.classList.contains("hidden")){ ta.classList.remove("hidden"); ta.value=""; rs.textContent="Apply backup"; return; }
+      if(ta.classList.contains("hidden")){ ta.classList.remove("hidden"); ta.value=""; rs.textContent=T("Apply backup"); return; }
       try{ const j=JSON.parse(ta.value); if(j.plan) plan=Object.assign({},DEFAULTS,j.plan); if(Array.isArray(j.lots)) lots=j.lots; if(Array.isArray(j.sells)) sells=j.sells; if(Array.isArray(j.moves)){ moves=j.moves; store.set("moves",moves); } if(Array.isArray(j.stars)) stars=new Set(j.stars); savePlan(); saveLots(); saveSells(); store.set("stars",[...stars]); render(); }
-      catch(e){ rs.textContent="That is not a valid backup"; setTimeout(()=>rs.textContent="Apply backup",2000); }
+      catch(e){ rs.textContent=T("That is not a valid backup"); setTimeout(()=>rs.textContent=T("Apply backup"),2000); }
     };
     row.appendChild(cp); row.appendChild(rs); c.appendChild(row); c.appendChild(ta); box.appendChild(c);
   }
@@ -726,9 +1020,9 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:360px;back
   window.SwellCalc.whatIfResult=whatIfResult;
   function renderCalc(){
     const box=$("calcPane"); box.innerHTML="";
-    const qm=quoteMap(), f=el("div","card"); f.appendChild(el("h2",null,"What if"));
-    f.appendChild(el("p","hint2","Type how much you put in and what the stock does. Delta shows what you would gain or lose after Hapi's costs."));
-    const gmodes=[["gain","I put in $X"],["goal","I want to gain $X"]];
+    const qm=quoteMap(), f=el("div","card"); f.appendChild(el("h2",null,T("What if")));
+    f.appendChild(el("p","hint2",T("Type how much you put in and what the stock does. Delta shows what you would gain or lose after Hapi's costs.")));
+    const gmodes=[["gain",T("I put in $X")],["goal",T("I want to gain $X")]];
     const gseg=el("div","seg"); gseg.style.margin="4px 0 8px"; gseg.style.setProperty("--n",2);
     const gth=el("span","thumb"); gseg.appendChild(gth);
     gmodes.forEach(m=>{ const b=el("button",null,m[1]); b.dataset.v=m[0]; b.onclick=()=>{ readAll(); whatif.solve=(m[0]==="goal"); iA.value=whatif.solve?whatif.goal:whatif.usd; syncGoal(); update(); }; gseg.appendChild(b); });
@@ -736,11 +1030,11 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:360px;back
     const dl=document.createElement("datalist"); dl.id="tks2"; ((data&&data.quotes)||[]).forEach(q=>{ const o=document.createElement("option"); o.value=q.t; dl.appendChild(o); }); f.appendChild(dl);
     function field(label,input,hint){ const r=el("div","frow"), l=el("div"); l.appendChild(el("label",null,label)); if(hint) l.appendChild(el("small",null,hint)); r.appendChild(l); r.appendChild(input); f.appendChild(r); return input; }
     function num(v,ph){ const i=document.createElement("input"); i.type="number"; i.step="any"; i.inputMode="decimal"; i.placeholder=ph||""; i.value=v===""||v===undefined?"":v; return i; }
-    const iT=document.createElement("input"); iT.type="text"; iT.setAttribute("list","tks2"); iT.placeholder="NVDA"; iT.autocapitalize="characters"; iT.value=whatif.t; field("Ticker (optional)",iT);
-    const iA=field(whatif.solve?"USD you want to gain":"USD you put in",num(whatif.solve?whatif.goal:whatif.usd,"10"));
-    const iE=field("Price per share when you buy",num(whatif.entry,"190"));
+    const iT=document.createElement("input"); iT.type="text"; iT.setAttribute("list","tks2"); iT.placeholder="NVDA"; iT.autocapitalize="characters"; iT.value=whatif.t; field(T("Ticker (optional)"),iT);
+    const iA=field(whatif.solve?T("USD you want to gain"):T("USD you put in"),num(whatif.solve?whatif.goal:whatif.usd,"10"));
+    const iE=field(T("Price per share when you buy"),num(whatif.entry,"190"));
     const curNote=el("p","hint2"); curNote.style.margin="-2px 0 4px"; f.appendChild(curNote);
-    const modes=[["pct","Up/down by %"],["usd","Up/down by $"],["price","Target price"]];
+    const modes=[["pct",T("Up/down by %")],["usd",T("Up/down by $")],["price",T("Target price")]];
     const sg=el("div","seg"); sg.style.margin="10px 0"; sg.style.setProperty("--n",3);
     const th=el("span","thumb"); sg.appendChild(th);
     modes.forEach(m=>{ const b=el("button",null,m[1]); b.dataset.v=m[0]; b.onclick=()=>{ whatif.mode=m[0]; if(m[0]==="price"&&whatif.entry) iV.value=(+whatif.entry*1.1).toFixed(2); sync(); update(); }; sg.appendChild(b); });
@@ -750,72 +1044,72 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:360px;back
       const b=el("button","chip mini",q[1]); b.onclick=()=>{ whatif.mode="pct"; iV.value=q[0]; sync(); update(); }; quick.appendChild(b);
     });
     f.appendChild(quick);
-    const iV=field("Up or down by (%)",num(whatif.val,"10"),"Use a minus for a drop, for example -10");
+    const iV=field(T("Up or down by (%)"),num(whatif.val,"10"),T("Use a minus for a drop, for example -10"));
     const more=document.createElement("details"); more.className="more";
-    const sm=document.createElement("summary"); sm.textContent="Thinking in company value?"; more.appendChild(sm);
-    more.appendChild(el("p","hint2","If a company's value rises 10%, its share price rises about 10% (as long as no new shares are issued). Use the % options."));
+    const sm=document.createElement("summary"); sm.textContent=T("Thinking in company value?"); more.appendChild(sm);
+    more.appendChild(el("p","hint2",T("If a company's value rises 10%, its share price rises about 10% (as long as no new shares are issued). Use the % options.")));
     f.appendChild(more);
     const out=el("div"); f.appendChild(out); box.appendChild(f);
     function sync(){
       th.style.setProperty("--i",modes.findIndex(m=>m[0]===whatif.mode)); sg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===whatif.mode)));
       const row=iV.closest(".frow"), lab=row.querySelector("label"), hint=row.querySelector("small");
-      const L={pct:["Up or down by (%)","Use a minus for a drop, for example -10"],usd:["Up or down by ($ per share)","Use a minus for a drop, for example -5"],price:["Target price ($)","The price you think it reaches"]}[whatif.mode];
+      const L={pct:[T("Up or down by (%)"),T("Use a minus for a drop, for example -10")],usd:[T("Up or down by ($ per share)"),T("Use a minus for a drop, for example -5")],price:[T("Target price ($)"),T("The price you think it reaches")]}[whatif.mode];
       lab.textContent=L[0]; if(hint) hint.textContent=L[1];
     }
     function syncGoal(){
       gth.style.setProperty("--i",whatif.solve?1:0);
       gseg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===(whatif.solve?"goal":"gain"))));
-      iA.closest(".frow").querySelector("label").textContent=whatif.solve?"USD you want to gain (net)":"USD you put in";
+      iA.closest(".frow").querySelector("label").textContent=whatif.solve?T("USD you want to gain (net)"):T("USD you put in");
     }
     function readAll(){ whatif.t=iT.value.trim().toUpperCase(); if(whatif.solve) whatif.goal=parseFloat(iA.value); else whatif.usd=parseFloat(iA.value); whatif.entry=parseFloat(iE.value); whatif.val=parseFloat(iV.value); }
     function update(){
       readAll(); out.innerHTML="";
       curNote.textContent=""; const cq=qm[whatif.t];
       if(cq&&whatif.entry>0&&Math.abs(whatif.entry/cq.p-1)>0.01){
-        curNote.appendChild(document.createTextNode(cq.t+" trades at "+usd(cq.p)+" now. "));
-        const ub=el("button","link-btn","Use current price"); ub.onclick=()=>{ iE.value=cq.p; autoP=cq.p; update(); }; curNote.appendChild(ub);
+        curNote.appendChild(document.createTextNode(cq.t+T(" trades at ")+usd(cq.p)+T(" now. ")));
+        const ub=el("button","link-btn",T("Use current price")); ub.onclick=()=>{ iE.value=cq.p; autoP=cq.p; update(); }; curNote.appendChild(ub);
       }
       const A=whatif.solve?whatif.goal:whatif.usd, entry=whatif.entry, v=whatif.val;
-      if(!(A>0)||!(entry>0)||isNaN(v)){ out.appendChild(el("p","hint2","Fill in the amount, the buy price and the move.")); return; }
+      if(!(A>0)||!(entry>0)||isNaN(v)){ out.appendChild(el("p","hint2",T("Fill in the amount, the buy price and the move."))); return; }
       const price=Math.max(0, whatif.mode==="usd"?entry+v:(whatif.mode==="pct"?entry*(1+v/100):v));
       if(whatif.solve){
-        if(price<=entry){ out.appendChild(el("p","hint2","To gain, the price has to go up. Change the move to a rise.")); return; }
+        if(price<=entry){ out.appendChild(el("p","hint2",T("To gain, the price has to go up. Change the move to a rise."))); return; }
         const netAt=a=>whatIfResult(a,entry,price,plan).netPL;
-        if(netAt(1e7)<A){ out.appendChild(el("p","hint2","With these costs that gain cannot be reached. Try a bigger move.")); return; }
+        if(netAt(1e7)<A){ out.appendChild(el("p","hint2",T("With these costs that gain cannot be reached. Try a bigger move."))); return; }
         let lo=0,hi=1e7; for(let i=0;i<100;i++){ const mid=(lo+hi)/2; if(netAt(mid)<A) lo=mid; else hi=mid; }
         const need=Math.ceil(hi*100)/100, rr=whatIfResult(need,entry,price,plan), dn=Math.max(0,entry*(2-price/entry)), rd=whatIfResult(need,entry,dn,plan);
         const sp=el("div","panel"); sp.style.borderRadius="14px"; sp.style.marginTop="12px";
-        sp.appendChild(el("p","hint2","To gain "+usd(A)+" net if the price goes from "+usd(entry)+" to "+usd(price)+" ("+(price>=entry?"+":"")+((price/entry-1)*100).toFixed(1)+"%)."));
-        sp.appendChild(el("div","big-amt","Put in about "+usd(need)));
-        kv(sp,"Shares you would buy",rr.shares.toFixed(4));
-        kv(sp,"Gain before fees",usd(rr.gross,true));
-        kv(sp,"Fees, in and out",usd(rr.fees));
-        kv(sp,"Net gain",usd(rr.netPL,true));
-        kv(sp,"Out of pocket",usd(rr.e.cashOut));
-        kv(sp,"If it drops by the same amount instead",usd(rd.netPL,true));
-        sp.appendChild(el("p","hint2","Putting in more also means risking more. The drop line shows the loss if the price falls as much as it would have risen."));
+        sp.appendChild(el("p","hint2",T("To gain ")+usd(A)+T(" net if the price goes from ")+usd(entry)+T(" to ")+usd(price)+" ("+(price>=entry?"+":"")+((price/entry-1)*100).toFixed(1)+"%)."));
+        sp.appendChild(el("div","big-amt",T("Put in about ")+usd(need)));
+        kv(sp,T("Shares you would buy"),rr.shares.toFixed(4));
+        kv(sp,T("Gain before fees"),usd(rr.gross,true));
+        kv(sp,T("Fees, in and out"),usd(rr.fees));
+        kv(sp,T("Net gain"),usd(rr.netPL,true));
+        kv(sp,T("Out of pocket"),usd(rr.e.cashOut));
+        kv(sp,T("If it drops by the same amount instead"),usd(rd.netPL,true));
+        sp.appendChild(el("p","hint2",T("Putting in more also means risking more. The drop line shows the loss if the price falls as much as it would have risen.")));
         out.appendChild(sp); return;
       }
       const r=whatIfResult(A,entry,price,plan), up=r.netPL>=0;
       const panel=el("div","panel"); panel.style.borderRadius="14px"; panel.style.marginTop="12px";
-      panel.appendChild(el("p","hint2","You buy "+r.shares.toFixed(4)+" shares at "+usd(entry)+". It goes to "+usd(price)+" ("+(price>=entry?"+":"")+((price/entry-1)*100).toFixed(1)+"%)."));
-      panel.appendChild(el("div","big-amt "+(up?"up":"down"),(up?"You gain ":"You lose ")+usd(Math.abs(r.netPL))));
-      kv(panel,"Gain or loss before fees",usd(r.gross,true));
-      kv(panel,"Fees, in and out",usd(r.fees));
-      kv(panel,"Net result on "+usd(r.e.cashOut)+" out of pocket",usd(r.netPL,true)+" ("+(r.pct>=0?"+":"")+r.pct.toFixed(1)+"%)");
-      kv(panel,"Money back in your account",usd(r.e.net(price)));
-      kv(panel,"Break-even price",usd(r.breakEven)+" ("+(r.breakEven>=entry?"+":"")+((r.breakEven/entry-1)*100).toFixed(2)+"%)");
+      panel.appendChild(el("p","hint2",T("You buy ")+r.shares.toFixed(4)+T(" shares at ")+usd(entry)+T(". It goes to ")+usd(price)+" ("+(price>=entry?"+":"")+((price/entry-1)*100).toFixed(1)+"%)."));
+      panel.appendChild(el("div","big-amt "+(up?"up":"down"),(up?T("You gain "):T("You lose "))+usd(Math.abs(r.netPL))));
+      kv(panel,T("Gain or loss before fees"),usd(r.gross,true));
+      kv(panel,T("Fees, in and out"),usd(r.fees));
+      kv(panel,T("Net result on ")+usd(r.e.cashOut)+T(" out of pocket"),usd(r.netPL,true)+" ("+(r.pct>=0?"+":"")+r.pct.toFixed(1)+"%)");
+      kv(panel,T("Money back in your account"),usd(r.e.net(price)));
+      kv(panel,T("Break-even price"),usd(r.breakEven)+" ("+(r.breakEven>=entry?"+":"")+((r.breakEven/entry-1)*100).toFixed(2)+"%)");
       const share=r.fees/A*100;
-      if(share>=2) panel.appendChild(el("p","hint2","Fees take about "+share.toFixed(1)+"% of the "+usd(A)+" you put in. With small amounts, costs weigh a lot."));
-      if(plan.depFee||plan.wdFee) panel.appendChild(el("p","hint2","Deposit and withdrawal fees are included because they are turned on in Plan."));
+      if(share>=2) panel.appendChild(el("p","hint2",T("Fees take about ")+share.toFixed(1)+T("% of the ")+usd(A)+T(" you put in. With small amounts, costs weigh a lot.")));
+      if(plan.depFee||plan.wdFee) panel.appendChild(el("p","hint2",T("Deposit and withdrawal fees are included because they are turned on in Plan.")));
       out.appendChild(panel);
-      const tb=el("div","panel"); tb.style.borderRadius="14px"; tb.style.marginTop="10px"; tb.appendChild(el("h3",null,"Same "+usd(A)+" at other prices"));
+      const tb=el("div","panel"); tb.style.borderRadius="14px"; tb.style.marginTop="10px"; tb.appendChild(el("h3",null,T("Same ")+usd(A)+T(" at other prices")));
       [-20,-10,-5,5,10,20].forEach(pc=>{ const px=entry*(1+pc/100), q=whatIfResult(A,entry,px,plan);
-        kv(tb,(pc>0?"+":"\u2212")+Math.abs(pc)+"%  ("+usd(px-entry,true)+" per share)",usd(q.netPL,true)); });
+        kv(tb,(pc>0?"+":"\u2212")+Math.abs(pc)+"%  ("+usd(px-entry,true)+T(" per share)"),usd(q.netPL,true)); });
       out.appendChild(tb);
       const am=el("div","panel"); am.style.borderRadius="14px"; am.style.marginTop="10px";
-      am.appendChild(el("h3",null,"Same move with other amounts"));
-      [10,50,100,500,1000].forEach(a=>{ const q=whatIfResult(a,entry,price,plan); kv(am,usd(a)+" in",usd(q.netPL,true)+" ("+(q.pct>=0?"+":"")+q.pct.toFixed(1)+"%)"); });
+      am.appendChild(el("h3",null,T("Same move with other amounts")));
+      [10,50,100,500,1000].forEach(a=>{ const q=whatIfResult(a,entry,price,plan); kv(am,usd(a)+T(" in"),usd(q.netPL,true)+" ("+(q.pct>=0?"+":"")+q.pct.toFixed(1)+"%)"); });
       out.appendChild(am);
     }
     let autoP=null;
@@ -830,7 +1124,7 @@ body::before{content:"";position:absolute;top:0;left:0;right:0;height:360px;back
   }
 
   function render(){
-    seg($("tabSeg"),[["movers","Movers"],["calc","What if"],["pos","Positions"],["plan","Plan"]],()=>tab,v=>{ tab=v; store.set("tab",v); });
+    seg($("tabSeg"),[["movers",T("Movers")],["calc",T("What if")],["pos",T("Positions")],["plan",T("Plan")]],()=>tab,v=>{ tab=v; store.set("tab",v); });
     $("moversPane").classList.toggle("hidden",tab!=="movers"); $("calcPane").classList.toggle("hidden",tab!=="calc"); $("posPane").classList.toggle("hidden",tab!=="pos"); $("planPane").classList.toggle("hidden",tab!=="plan");
     if(tab==="movers") renderMovers();
     else{ showStatus(); if(tab==="calc") renderCalc(); else if(tab==="pos") renderPos(); else renderPlan(); }
